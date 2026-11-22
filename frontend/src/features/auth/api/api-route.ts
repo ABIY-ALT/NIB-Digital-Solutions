@@ -5,6 +5,7 @@ import { backend } from '@/infrastructure/api/backend';
 import { appConfig } from '@/infrastructure/config/app.config';
 import { env } from '@/infrastructure/config/env';
 import { logger } from '@/infrastructure/logging/logger';
+import { clientIpOf } from '@/infrastructure/security/client-ip';
 import { CSRF_COOKIE, CSRF_HEADER, verifyCsrf } from '@/infrastructure/security/csrf';
 import { ApiClientError, isApiClientError } from '@/shared/errors/api-client-error';
 import { parseListParams, withListDefaults, type ListDefaults } from '@/shared/lib/list-params';
@@ -90,8 +91,7 @@ function wrap<T, P>(
   return async (req, context) => {
     const h = await headers();
     const correlationId = h.get('x-correlation-id') ?? crypto.randomUUID();
-    const clientIp =
-      h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1';
+    const clientIp = clientIpOf(h) ?? '127.0.0.1';
     const path = new URL(req.url).pathname;
     const started = performance.now();
 

@@ -15,7 +15,7 @@ const session = vi.hoisted(() => ({
 }));
 
 vi.mock('@/infrastructure/config/env', () => ({
-  env: () => ({ AUTH_SECRET: 'a'.repeat(48), CSRF_SECRET: 'c'.repeat(48) }),
+  env: () => ({ AUTH_SECRET: 'a'.repeat(48), CSRF_SECRET: 'c'.repeat(48), TRUSTED_PROXY_HOPS: 1 }),
 }));
 vi.mock('@/infrastructure/logging/logger', () => ({
   logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn(), debug: vi.fn() },
@@ -93,7 +93,7 @@ describe('proxy', () => {
     const res = await proxy(
       request('/api/auth/login', {
         method: 'POST',
-        headers: { 'x-real-ip': '1.2.3.4', 'x-correlation-id': 'req-12345678' },
+        headers: { 'x-forwarded-for': '1.2.3.4', 'x-correlation-id': 'req-12345678' },
       }),
     );
     expect(res.status).toBe(200);

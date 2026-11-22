@@ -61,9 +61,16 @@ beforeEach(() => {
 });
 
 describe('sign-in routes', () => {
-  const post = (handler: Parameters<typeof invoke>[0], body: unknown, ip = crypto.randomUUID()) => {
+  // Each attempt comes from its own address (the address IIS appends), so the
+  // per-IP sign-in limits do not carry over between tests.
+  let clients = 0;
+  const freshIp = () => {
+    clients += 1;
+    return `198.51.${(clients >> 8) & 255}.${clients & 255}`;
+  };
+  const post = (handler: Parameters<typeof invoke>[0], body: unknown, ip = freshIp()) => {
     withCsrf();
-    bff.header('x-real-ip', ip);
+    bff.header('x-forwarded-for', ip);
     return invoke(handler, { method: 'POST', body });
   };
 
@@ -101,12 +108,25 @@ describe('sign-in routes', () => {
 
   it('rate-limits sign-in attempts per address', async () => {
     auth.signIn.mockResolvedValue(undefined);
-    const ip = crypto.randomUUID();
+    const ip = freshIp();
     let last = 0;
     for (let i = 0; i < 11; i++)
       last = (await post(login, { username: 'ada', password: 'x' }, ip)).status;
     expect(last).toBe(429);
     for (let i = 0; i < 11; i++) last = (await post(verifyMfa, { code: '123456' }, ip)).status;
+    expect(last).toBe(429);
+  });
+
+  it('keeps limiting a client that forges a new address on every attempt', async () => {
+    auth.signIn.mockResolvedValue(undefined);
+    const real = freshIp();
+    let last = 0;
+    for (let i = 0; i < 11; i++) {
+      // The client writes X-Real-IP and the start of X-Forwarded-For; IIS appends
+      // the address it really received the request from.
+      bff.header('x-real-ip', `203.0.113.${i}`);
+      last = (await post(login, { username: 'ada', password: 'x' }, `10.9.9.${i}, ${real}`)).status;
+    }
     expect(last).toBe(429);
   });
 

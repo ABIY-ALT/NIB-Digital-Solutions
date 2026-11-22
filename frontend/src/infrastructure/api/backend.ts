@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import { BackendClient, type RequestMeta } from '@/infrastructure/api/backend-client';
 import { env } from '@/infrastructure/config/env';
 import { logger } from '@/infrastructure/logging/logger';
+import { clientIpOf } from '@/infrastructure/security/client-ip';
 
 /** Correlation id / client IP / UA of the current browser request (set by proxy.ts). */
 async function currentRequestMeta(): Promise<RequestMeta> {
@@ -9,7 +10,7 @@ async function currentRequestMeta(): Promise<RequestMeta> {
     const h = await headers();
     return {
       correlationId: h.get('x-correlation-id') ?? undefined,
-      clientIp: h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? undefined,
+      clientIp: clientIpOf(h),
       userAgent: h.get('user-agent') ?? undefined,
     };
   } catch {

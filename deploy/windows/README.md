@@ -138,7 +138,7 @@ Copy-Item C:\apps\digitalproducts\deploy\windows\web.config C:\inetpub\digitalpr
 2. Optional: under **Bindings**, add `http` on port `80` with the same host name. `web.config` then redirects it to https.
 3. Under **Application Pools → DigitalProducts → Basic Settings**, set **.NET CLR version** to *No Managed Code*.
 
-**d) Firewall.** Open only 443, plus 80 if you added the http binding. Keep 3030 and 4000 closed: the backend accepts connections on every network interface.
+**d) Firewall.** Open only 443, plus 80 if you added the http binding. Keep 3030 and 4000 closed: the backend accepts connections on every network interface, and the frontend takes the visitor's IP address (rate limits, audit trail) from the `X-Forwarded-For` entry IIS appends, which a direct connection to 3030 could forge. If a load balancer sits in front of IIS, set `TRUSTED_PROXY_HOPS=2` in `.env.production`.
 
 ```powershell
 New-NetFirewallRule -DisplayName "Digital Products HTTPS" -Direction Inbound -Protocol TCP -LocalPort 443 -Action Allow

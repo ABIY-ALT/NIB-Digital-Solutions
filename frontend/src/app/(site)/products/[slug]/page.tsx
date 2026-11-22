@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPublishedProduct } from '@/features/marketplace/api/catalog.server';
 import { ProductPage } from '@/features/marketplace/components/site/product-page';
 import { EN } from '@/features/marketplace/taxonomy';
+import { jsonLdHtml } from '@/shared/lib/json-ld';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,10 +34,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       {/* Structured data (not executable, so the CSP nonce does not apply). */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\u003c') }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <ProductPage product={product} />
     </>
   );

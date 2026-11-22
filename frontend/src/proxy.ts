@@ -4,6 +4,7 @@ import { appConfig } from '@/infrastructure/config/app.config';
 import type { NavItem } from '@/infrastructure/config/navigation';
 import { env } from '@/infrastructure/config/env';
 import { logger } from '@/infrastructure/logging/logger';
+import { clientIpOf } from '@/infrastructure/security/client-ip';
 import { CSRF_COOKIE, isValidCsrfToken, issueCsrfToken } from '@/infrastructure/security/csrf';
 import { rateLimit } from '@/infrastructure/security/rate-limit';
 import { buildCsp } from '@/infrastructure/security/security-headers';
@@ -117,13 +118,7 @@ const isStaffPage = (path: string) => STAFF_SEGMENTS.has(path.split('/')[1] ?? '
  */
 const NOT_FOUND_PATH = '/__page-not-found';
 
-function clientIp(req: NextRequest): string {
-  return (
-    req.headers.get('x-real-ip') ??
-    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    '127.0.0.1'
-  );
-}
+const clientIp = (req: NextRequest): string => clientIpOf(req.headers) ?? '127.0.0.1';
 
 function unauthorized(correlationId: string, code = 'UNAUTHENTICATED', status = 401): NextResponse {
   return NextResponse.json(

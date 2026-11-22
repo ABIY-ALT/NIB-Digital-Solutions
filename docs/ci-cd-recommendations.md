@@ -482,6 +482,17 @@ Keep `dev` and `staging` in the keep list: they hold the current releases, and e
 - **10.1.7, not 10.1.4.** 10.1.4 fixes the advisories by rewriting the address parser; 10.1.5 to 10.1.7, released the same day, fix that rewrite. All four are 9 days old and published from GitHub with npm provenance (the security exception to the two-week rule, as above).
 - **Only the `nodemailer` entries changed** in the backend lockfile, as before.
 
+**22 November 2026: one new advisory** blocked `dependency_scan`, in the production tree:
+
+| Advisory | Package | Fix |
+| --- | --- | --- |
+| GHSA-7589-6fvf-x4pw (high, ReDoS in `Schema.TemplateLiteral`) | `effect` 3.20.0 (pinned exactly by `prisma` → `@prisma/config`) | `overrides` to `3.22.1` in `backend/package.json` |
+
+- **No Prisma release fixes it.** Every `@prisma/config` 7.x up to 7.10.1 pins `effect` 3.20.0, and npm's own suggestion is a downgrade to `prisma` 6. Prisma 8 is still a release candidate.
+- **3.22.1, the fixed version,** rather than the newest 3.22.5 (3 days old), as with `zod` above. It is four months old, published from the Effect-TS GitHub repository with npm provenance, and has the same dependencies as 3.20.0. `prisma validate` loads `prisma.config.ts` through it, and the backend tests pass.
+- **The override stays** until `@prisma/config` depends on `effect` 3.22.1 or later itself. Then drop it.
+- **Only the `effect` entry changed** in the backend lockfile.
+
 ### 14. Pipeline housekeeping and alerts
 
 **Status: done in the repository;** alerts need GitLab settings, as in NibTera (pipeline status emails, or Teams/Slack notifications for broken pipelines and deployments).

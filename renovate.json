@@ -87,6 +87,11 @@
       "groupName": "seroval (overridden)"
     },
     {
+      "description": "The effect override in backend/package.json (GHSA-7589-6fvf-x4pw) travels with Prisma: every @prisma/config 7.x up to 7.10.1 pins effect 3.20.0. Drop the override once @prisma/config depends on effect 3.22.1 or later itself.",
+      "matchPackageNames": ["effect"],
+      "groupName": "Prisma"
+    },
+    {
       "description": "The CI test database matches the staging server's PostgreSQL major version (17). Raise this limit when the server is upgraded. The db-backup service in docker-compose.staging.yml may move ahead: a newer pg_dump can dump an older server.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],

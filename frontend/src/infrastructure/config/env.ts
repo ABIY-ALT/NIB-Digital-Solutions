@@ -34,6 +34,12 @@ export const serverEnvSchema = z
       .string()
       .regex(/^[A-Za-z0-9_-]{24,256}$/)
       .optional(),
+    /**
+     * Reverse proxies in front of this server that append to X-Forwarded-For
+     * (IIS: 1; a load balancer in front of IIS: 2). The client IP is read that
+     * many entries from the right; entries further left are client-supplied.
+     */
+    TRUSTED_PROXY_HOPS: z.coerce.number().int().min(1).max(10).default(1),
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
     LOG_PRETTY: bool.default(false),
   })

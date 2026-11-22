@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 import { Inject, Injectable, Logger, type NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
 import type { AppConfig } from '#config/app-config.js';
@@ -88,7 +89,12 @@ export class ServiceAuthMiddleware implements NestMiddleware {
     req.serviceClientId = clientId;
     RequestContext.setServiceClient(clientId);
     const ctx = RequestContext.get();
-    if (ctx && clientIp) ctx.ipAddress = clientIp;
+    // The address keys rate limits and is recorded in the audit trail, so only
+    // an actual IP address is taken over, even from a signed request.
+    if (ctx && clientIp) {
+      if (isIP(clientIp)) ctx.ipAddress = clientIp;
+      else this.logger.warn({ clientId, path }, 'Ignored a client IP that is not an IP address');
+    }
     const ua = header(req, 'x-appcore-client-ua');
     if (ctx && ua) ctx.userAgent = ua.slice(0, 512);
     next();
