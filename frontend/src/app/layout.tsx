@@ -7,6 +7,7 @@ import { Suspense, type ReactNode } from 'react';
 import { isFeatureEnabled, isRtl } from '@/infrastructure/config/app-config.schema';
 import { appConfig } from '@/infrastructure/config/app.config';
 import { DARK_BACKGROUND, themeToCss } from '@/infrastructure/config/theme';
+import { CSRF_RENDER_HEADER } from '@/infrastructure/security/csrf';
 import { parsePreferences, PREFERENCES_COOKIE } from '@/features/profile/preferences';
 import {
   COLOR_MODE_COOKIE,
@@ -15,6 +16,7 @@ import {
   resolveColorMode,
   SYSTEM_MODE_SCRIPT,
 } from '@/shared/theme/color-mode';
+import { CsrfTokenProvider } from '@/shared/ui/csrf-field';
 import { Providers } from './providers';
 import './globals.css';
 import { RouteProgress } from '@/shared/layouts/route-progress';
@@ -64,6 +66,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const systemHint = hint === 'dark' || hint === 'light' ? hint : null;
   const resolved = resolveColorMode(colorMode, systemHint === 'dark');
   const nonce = requestHeaders.get('x-nonce') ?? undefined;
+  // The session-bound CSRF token (proxy.ts), for the hidden field of every form.
+  const csrfToken = requestHeaders.get(CSRF_RENDER_HEADER) ?? undefined;
   const forms = appConfig.ui.forms;
   const themeCss = themeToCss({
     ...appConfig.theme,
@@ -90,32 +94,34 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         <NextIntlClientProvider>
-          <Providers
-            featureFlags={appConfig.features}
-            ui={{
-              forms: {
-                surface: forms.surface,
-                drawerSide: forms.drawerSide,
-                overrides: forms.overrides,
-                closeOnOutsideClick: forms.closeOnOutsideClick,
-                maxColumns: forms.maxColumns,
-                userPreference: forms.userChoice ? prefs.formSurface : undefined,
-              },
-              search: appConfig.ui.search,
-              loading: appConfig.ui.loading,
-              controls: appConfig.ui.controls,
-              pagination: appConfig.ui.pagination,
-              tables: appConfig.ui.tables,
-            }}
-            theme={{ initialMode: colorMode, systemHint, canSwitch: canSwitchMode }}
-          >
-            {appConfig.ui.loading.routeProgress ? (
-              <Suspense fallback={null}>
-                <RouteProgress />
-              </Suspense>
-            ) : null}
-            {children}
-          </Providers>
+          <CsrfTokenProvider token={csrfToken}>
+            <Providers
+              featureFlags={appConfig.features}
+              ui={{
+                forms: {
+                  surface: forms.surface,
+                  drawerSide: forms.drawerSide,
+                  overrides: forms.overrides,
+                  closeOnOutsideClick: forms.closeOnOutsideClick,
+                  maxColumns: forms.maxColumns,
+                  userPreference: forms.userChoice ? prefs.formSurface : undefined,
+                },
+                search: appConfig.ui.search,
+                loading: appConfig.ui.loading,
+                controls: appConfig.ui.controls,
+                pagination: appConfig.ui.pagination,
+                tables: appConfig.ui.tables,
+              }}
+              theme={{ initialMode: colorMode, systemHint, canSwitch: canSwitchMode }}
+            >
+              {appConfig.ui.loading.routeProgress ? (
+                <Suspense fallback={null}>
+                  <RouteProgress />
+                </Suspense>
+              ) : null}
+              {children}
+            </Providers>
+          </CsrfTokenProvider>
         </NextIntlClientProvider>
       </body>
     </html>

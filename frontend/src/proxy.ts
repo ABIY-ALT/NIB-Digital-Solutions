@@ -5,7 +5,12 @@ import type { NavItem } from '@/infrastructure/config/navigation';
 import { env } from '@/infrastructure/config/env';
 import { logger } from '@/infrastructure/logging/logger';
 import { clientIpOf } from '@/infrastructure/security/client-ip';
-import { CSRF_COOKIE, isValidCsrfToken, issueCsrfToken } from '@/infrastructure/security/csrf';
+import {
+  CSRF_COOKIE,
+  CSRF_RENDER_HEADER,
+  isValidCsrfToken,
+  issueCsrfToken,
+} from '@/infrastructure/security/csrf';
 import { rateLimit } from '@/infrastructure/security/rate-limit';
 import { buildCsp } from '@/infrastructure/security/security-headers';
 import {
@@ -28,7 +33,7 @@ import { needsRefresh, refreshSession } from '@/features/auth/api/session-refres
  *   4. enforces idle timeout, refreshes backend tokens before expiry and
  *      forwards the refreshed session cookie to the current request
  *   5. redirects unauthenticated users away from protected routes
- *   6. issues the CSRF token cookie
+ *   6. issues the CSRF token cookie (bound to the session; rotated on sign-in/out)
  */
 /** Public marketplace pages (the home page "/" is matched exactly, see isPublic). */
 const MARKETPLACE_PREFIXES = [
@@ -272,9 +277,13 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
   const correlationId = incoming && CORRELATION_ID.test(incoming) ? incoming : crypto.randomUUID();
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const isDev = process.env.NODE_ENV !== 'production';
-  // Marketplace pages may embed demo videos (YouTube / Vimeo / https MP4).
-  const csp = buildCsp(nonce, isDev, { videoEmbeds: isMarketplacePage(pathname) });
   const e = env();
+  // Marketplace pages may embed demo videos: YouTube / Vimeo players, uploaded
+  // files, and files from the approved MARKETPLACE_MEDIA_ORIGINS.
+  const csp = buildCsp(nonce, isDev, {
+    videoEmbeds: isMarketplacePage(pathname),
+    mediaOrigins: e.MARKETPLACE_MEDIA_ORIGINS,
+  });
 
   // ── Rate limiting for authentication endpoints ────────────────────────────
   const limited = authRateLimit(req, correlationId);
@@ -300,12 +309,23 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
   const redirect = pageRedirect(req, session.data);
   if (redirect) return redirect;
 
+  // ── CSRF token (double-submit), bound to the current session ──────────────
+  // Readable by our JS on purpose; it is not a credential. A token issued for
+  // another session (or before sign-in) is replaced.
+  const csrfBinding = session.data?.backendSessionId;
+  const presentedCsrf = req.cookies.get(CSRF_COOKIE)?.value;
+  const csrfValid = isValidCsrfToken(presentedCsrf, e.CSRF_SECRET, csrfBinding);
+  const csrfToken =
+    csrfValid && presentedCsrf ? presentedCsrf : issueCsrfToken(e.CSRF_SECRET, csrfBinding);
+
   // ── Forward the request with correlation id, nonce and refreshed cookie ───
   const headers = new Headers(req.headers);
   headers.set('x-correlation-id', correlationId);
   headers.set('x-pathname', pathname);
   headers.set('x-nonce', nonce);
   headers.set('content-security-policy', csp);
+  // For the hidden field of server-rendered forms; always ours, never the browser's.
+  headers.set(CSRF_RENDER_HEADER, csrfToken);
   if (session.refreshedCookies || session.clearSession) {
     headers.set('cookie', forwardedCookies(cookies, session));
   }
@@ -317,9 +337,8 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
   res.headers.set('x-correlation-id', correlationId);
   writeSessionCookies(res, cookies, session);
 
-  // CSRF token (double-submit) — readable by our JS on purpose; it is not a credential.
-  if (!isValidCsrfToken(req.cookies.get(CSRF_COOKIE)?.value, e.CSRF_SECRET)) {
-    res.cookies.set(CSRF_COOKIE, issueCsrfToken(e.CSRF_SECRET), {
+  if (!csrfValid) {
+    res.cookies.set(CSRF_COOKIE, csrfToken, {
       httpOnly: false,
       secure: !isDev,
       sameSite: 'strict',

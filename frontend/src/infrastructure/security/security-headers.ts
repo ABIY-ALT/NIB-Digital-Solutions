@@ -5,10 +5,15 @@
 /** Hosts the public marketplace may embed product demo videos from (privacy-enhanced players). */
 export const VIDEO_FRAME_SOURCES = ['https://www.youtube-nocookie.com', 'https://player.vimeo.com'];
 
+/**
+ * Every directive names its sources explicitly; none allows any host or a whole
+ * scheme (no `*`, no `https:`). Video files on marketplace pages load from
+ * this origin plus the operator-approved MARKETPLACE_MEDIA_ORIGINS only.
+ */
 export function buildCsp(
   nonce: string,
   isDev: boolean,
-  options: { videoEmbeds?: boolean } = {},
+  options: { videoEmbeds?: boolean; mediaOrigins?: readonly string[] } = {},
 ): string {
   const directives: Record<string, string[]> = {
     'default-src': ["'self'"],
@@ -24,7 +29,10 @@ export function buildCsp(
     'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
     'connect-src': ["'self'", ...(isDev ? ['ws:', 'wss:'] : [])],
     ...(options.videoEmbeds
-      ? { 'frame-src': VIDEO_FRAME_SOURCES, 'media-src': ["'self'", 'https:'] }
+      ? {
+          'frame-src': VIDEO_FRAME_SOURCES,
+          'media-src': ["'self'", ...(options.mediaOrigins ?? [])],
+        }
       : {}),
     'frame-ancestors': ["'none'"],
     'form-action': ["'self'"],

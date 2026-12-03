@@ -30,7 +30,11 @@ import {
   ChangeReason,
 } from '#core/presentation/decorators/change-reason.decorator.js';
 import { CurrentPrincipal } from '#core/presentation/decorators/current-principal.decorator.js';
-import { Audit, Idempotent } from '#core/presentation/decorators/metadata.decorators.js';
+import {
+  AllowBeforeMfa,
+  Audit,
+  Idempotent,
+} from '#core/presentation/decorators/metadata.decorators.js';
 import type { ApiResult } from '#core/presentation/http/api-response.js';
 import {
   ApiListQuery,
@@ -107,6 +111,7 @@ export class UsersController extends BaseController {
 
   @Get('me')
   @AuthenticatedOnly()
+  @AllowBeforeMfa()
   @ApiOperation({ summary: 'Current user profile (roles and effective permissions)' })
   @ApiEnvelope(200, 'Profile', UserProfileDtoSchema)
   async me(@CurrentPrincipal() principal: Principal): Promise<ApiResult<UserProfileDto>> {

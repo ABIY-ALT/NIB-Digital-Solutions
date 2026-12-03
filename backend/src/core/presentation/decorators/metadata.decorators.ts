@@ -8,6 +8,17 @@ export const IS_PUBLIC_KEY = 'appcore:isPublic';
 /** Endpoint needs no end-user token (the BFF service signature still applies). */
 export const Public = (): MethodDecorator & ClassDecorator => SetMetadata(IS_PUBLIC_KEY, true);
 
+export const ALLOW_BEFORE_MFA_KEY = 'appcore:allowBeforeMfa';
+/**
+ * Endpoint stays reachable while the caller's role requires two-step
+ * verification (MFA_REQUIRED_ROLES) that the session has not passed yet:
+ * signing out, the own profile and sessions, and enrolling an authenticator
+ * app. Every other endpoint answers AUTH_MFA_ENROLLMENT_REQUIRED until then
+ * (see MfaEnforcementGuard).
+ */
+export const AllowBeforeMfa = (): MethodDecorator & ClassDecorator =>
+  SetMetadata(ALLOW_BEFORE_MFA_KEY, true);
+
 // ── Response shaping ─────────────────────────────────────────────────────────
 
 export const RAW_RESPONSE_KEY = 'appcore:rawResponse';

@@ -9,7 +9,7 @@ import {
   ApiStandardErrors,
 } from '#core/presentation/decorators/api-docs.decorators.js';
 import { CurrentPrincipal } from '#core/presentation/decorators/current-principal.decorator.js';
-import { Audit } from '#core/presentation/decorators/metadata.decorators.js';
+import { AllowBeforeMfa, Audit } from '#core/presentation/decorators/metadata.decorators.js';
 import { AuthRateLimit } from '#core/presentation/decorators/rate-limit.decorators.js';
 import type { ApiResult } from '#core/presentation/http/api-response.js';
 import { ApiZodBody, zod } from '#core/presentation/pipes/zod-validation.pipe.js';
@@ -63,6 +63,7 @@ export class AccountController extends BaseController {
   }
 
   @Get('sessions')
+  @AllowBeforeMfa()
   @ApiOperation({ summary: 'My active sessions (devices)' })
   @ApiEnvelope(200, 'Sessions')
   async sessions(@CurrentPrincipal() principal: Principal): Promise<ApiResult<unknown[]>> {
@@ -78,6 +79,7 @@ export class AccountController extends BaseController {
   }
 
   @Delete('sessions/:id')
+  @AllowBeforeMfa()
   @Audit({ action: 'SESSION_REVOKE', category: 'SECURITY', resourceType: 'Session' })
   @ApiOperation({ summary: 'Sign out one of my other sessions' })
   @ApiEnvelope(200, 'Revoked')
@@ -90,6 +92,7 @@ export class AccountController extends BaseController {
   }
 
   @Post('sessions/revoke-others')
+  @AllowBeforeMfa()
   @HttpCode(200)
   @Audit({ action: 'SESSION_REVOKE_OTHERS', category: 'SECURITY', resourceType: 'Session' })
   @ApiOperation({ summary: 'Sign out everywhere else' })
@@ -120,6 +123,7 @@ export class AccountController extends BaseController {
   }
 
   @Post('mfa/totp/setup')
+  @AllowBeforeMfa()
   @HttpCode(200)
   @Audit({
     action: 'MFA_ENROLL_BEGIN',
@@ -141,6 +145,7 @@ export class AccountController extends BaseController {
   }
 
   @Post('mfa/totp/confirm')
+  @AllowBeforeMfa()
   @HttpCode(200)
   @AuthRateLimit()
   @Audit({

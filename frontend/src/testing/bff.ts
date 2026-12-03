@@ -198,13 +198,13 @@ export async function signedIn(
     SESSION_COOKIE,
     await encodeSession({ appcore: session }, TEST_ENV.AUTH_SECRET, 3600),
   );
-  withCsrf();
+  withCsrf(session.backendSessionId);
   return session;
 }
 
-/** A valid double-submit CSRF pair (anonymous requests too). */
-export function withCsrf() {
-  const token = issueCsrfToken(TEST_ENV.CSRF_SECRET);
+/** A valid double-submit CSRF pair, bound to the session (none: anonymous requests). */
+export function withCsrf(backendSessionId?: string) {
+  const token = issueCsrfToken(TEST_ENV.CSRF_SECRET, backendSessionId);
   state.cookies.set(CSRF_COOKIE, token);
   state.headers.set(CSRF_HEADER, token);
 }

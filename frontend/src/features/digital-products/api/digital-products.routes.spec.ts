@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { bff, invoke, signedIn, withCsrf } from '@/testing/bff';
+import { bff, invoke, signedIn } from '@/testing/bff';
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/infrastructure/logging/logger', () => ({
@@ -32,8 +32,8 @@ const support = {
 describe('digital products BFF routes', () => {
   beforeEach(async () => {
     bff.reset();
+    // Also the session's CSRF pair (bound to the session).
     await signedIn(['digital-products:create', 'digital-products:update']);
-    withCsrf();
   });
 
   it('forwards the release date, up to three developers and the support status on update', async () => {

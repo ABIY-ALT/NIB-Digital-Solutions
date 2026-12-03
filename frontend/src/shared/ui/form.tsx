@@ -17,6 +17,7 @@ import { cn } from '@/shared/lib/cn';
 import { Button, type ButtonProps } from './button';
 import { useFormSurface } from './form-surface';
 import { Input, Label, type InputProps } from './input';
+import { CsrfField } from './csrf-field';
 
 /**
  * Form kit (React Hook Form + Zod). Handles validation display, submission
@@ -108,6 +109,7 @@ export function Form<T extends FieldValues, TOut extends FieldValues = T>({
           }
         })}
       >
+        <CsrfField />
         {children}
       </form>
     </FormProvider>

@@ -39,6 +39,7 @@ export const ErrorCode = {
   AUTH_MFA_CHALLENGE_INVALID: 'AUTH_MFA_CHALLENGE_INVALID',
   AUTH_MFA_TOO_MANY_ATTEMPTS: 'AUTH_MFA_TOO_MANY_ATTEMPTS',
   AUTH_MFA_METHOD_UNSUPPORTED: 'AUTH_MFA_METHOD_UNSUPPORTED',
+  AUTH_MFA_ENROLLMENT_REQUIRED: 'AUTH_MFA_ENROLLMENT_REQUIRED',
   AUTH_EXTERNAL_TOKEN_INVALID: 'AUTH_EXTERNAL_TOKEN_INVALID',
   AUTH_EXTERNAL_IDENTITY_UNLINKED: 'AUTH_EXTERNAL_IDENTITY_UNLINKED',
   AUTH_PROVIDER_UNAVAILABLE: 'AUTH_PROVIDER_UNAVAILABLE',
@@ -102,6 +103,8 @@ export const DefaultErrorMessages: Record<ErrorCode, string> = {
   AUTH_MFA_CHALLENGE_INVALID: 'The verification request has expired. Please sign in again.',
   AUTH_MFA_TOO_MANY_ATTEMPTS: 'Too many incorrect codes. Please sign in again.',
   AUTH_MFA_METHOD_UNSUPPORTED: 'The requested verification method is not available.',
+  AUTH_MFA_ENROLLMENT_REQUIRED:
+    'Your role requires two-step verification. Set up an authenticator app to continue.',
   AUTH_EXTERNAL_TOKEN_INVALID: 'The identity provider token is invalid.',
   AUTH_EXTERNAL_IDENTITY_UNLINKED: 'This identity is not linked to an account.',
   AUTH_PROVIDER_UNAVAILABLE: 'The identity provider is unavailable.',

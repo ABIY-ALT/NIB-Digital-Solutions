@@ -29,6 +29,7 @@ import {
   SiteTextarea,
 } from './primitives';
 import { PageHero } from './site-shell';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 const STATUSES: IdeaStatus[] = ['approved', 'in_development', 'completed'];
 
@@ -389,6 +390,7 @@ function IdeaForm() {
 
   return (
     <form onSubmit={submit} noValidate className="relative space-y-4">
+      <CsrfField />
       <Honeypot value={honeypot} onChange={setHoneypot} />
       <SiteInput
         label={t('ideas.form.title')}

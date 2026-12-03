@@ -24,6 +24,7 @@ import {
 } from '../hooks/use-product-questions';
 import type { QuestionStatus } from '../types';
 import { QUESTION_STATUSES, QuestionStatusBadge } from './question-status';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 /**
  * One customer question: the whole conversation (customer, developer replies
@@ -126,6 +127,7 @@ export function QuestionDetail({ id }: { id: string }) {
                   });
                 }}
               >
+                <CsrfField />
                 <Label htmlFor="staff-reply">{t('replyLabel')}</Label>
                 <Textarea
                   id="staff-reply"

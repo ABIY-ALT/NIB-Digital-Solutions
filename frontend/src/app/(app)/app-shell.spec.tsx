@@ -124,6 +124,28 @@ describe('application shell', () => {
     expect(await screen.findAllByRole('link', { name: /set up|change|turn on/i })).toBeTruthy();
   });
 
+  it('holds every page but the profile until a required two-step verification is set up', async () => {
+    routes();
+    await renderShell();
+    await waitFor(() => expect(screen.queryByText('Page body')).toBeNull());
+    const setUp = screen
+      .getAllByRole('link', { name: 'Set up now' })
+      .map((link) => link.getAttribute('href'));
+    expect(setUp).toContain('/profile?tab=security');
+
+    setLocation('/profile');
+    routes();
+    await renderShell();
+    expect(await screen.findByText('Page body')).toBeTruthy();
+  });
+
+  it('shows the page once two-step verification is set up', async () => {
+    routes({ mfaEnabled: true, mfaRequired: false });
+    await renderShell();
+    await screen.findAllByRole('link', { name: /change/i });
+    expect(screen.getByText('Page body')).toBeTruthy();
+  });
+
   it('hides what a user without permissions may not open', async () => {
     routes({ mfaRequired: false, passwordExpiresAt: null });
     await renderShell([]);

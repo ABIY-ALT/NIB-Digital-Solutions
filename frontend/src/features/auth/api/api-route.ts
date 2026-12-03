@@ -101,10 +101,12 @@ function wrap<T, P>(
         const allowedHosts = allowedOriginHosts(h);
         const originHost = hostOf(origin);
         const sameOrigin = origin === null || (!!originHost && allowedHosts.includes(originHost));
+        // The token is bound to the session it was issued for (proxy.ts).
         const csrfOk = verifyCsrf(
           (await cookies()).get(CSRF_COOKIE)?.value,
           h.get(CSRF_HEADER),
           env().CSRF_SECRET,
+          (await getSession())?.backendSessionId,
         );
         if (!sameOrigin || !csrfOk) {
           // Host names only (no token values): enough to tell a proxy problem from an attack.

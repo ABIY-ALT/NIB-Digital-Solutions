@@ -30,6 +30,7 @@ import {
   SiteSelect,
   SiteTextarea,
 } from './primitives';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 type Errors = Partial<Record<string, string>>;
 const collect = (error: z.ZodError): Errors => {
@@ -226,6 +227,7 @@ export function DemoRequestForm({
 
   return (
     <form onSubmit={submit} noValidate className="relative space-y-6">
+      <CsrfField />
       <Honeypot value={honeypot} onChange={setHoneypot} />
       <fieldset className="space-y-4">
         <legend className="mb-1 text-xs font-semibold tracking-wider text-slate-500 uppercase">
@@ -518,6 +520,7 @@ export function InquiryForm({
 
   return (
     <form onSubmit={submit} noValidate className="relative space-y-5">
+      <CsrfField />
       <Honeypot value={honeypot} onChange={setHoneypot} />
       <div className="grid gap-4 sm:grid-cols-2">
         <SiteInput
@@ -758,6 +761,7 @@ export function AskDeveloperForm({
 
   return (
     <form onSubmit={submit} noValidate className="relative space-y-5">
+      <CsrfField />
       <Honeypot value={honeypot} onChange={setHoneypot} />
       <div className="rounded-xl border border-line bg-mist px-4 py-3 text-sm text-charcoal">
         <span className="font-semibold text-brown-900">{t('forms.ask.product')}:</span>{' '}

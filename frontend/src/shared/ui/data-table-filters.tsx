@@ -16,6 +16,7 @@ import {
 import { Button } from './button';
 import { fieldVariants, useFieldAppearance } from './input';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
+import { CsrfField } from './csrf-field';
 
 export interface FilterLabels {
   yes: string;
@@ -345,6 +346,7 @@ function TextPanel({
         onApply(text.trim());
       }}
     >
+      <CsrfField />
       <input
         autoFocus
         value={text}

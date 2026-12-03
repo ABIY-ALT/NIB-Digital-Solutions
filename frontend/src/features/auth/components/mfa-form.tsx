@@ -11,6 +11,7 @@ import { Alert } from '@/shared/ui/feedback';
 import { OtpInput } from '@/shared/ui/otp-input';
 import type { SignInErrorCode } from '../types';
 import { useVerifyMfa } from '../hooks/use-auth';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 /** MFA step → POST /api/auth/mfa (Next.js) → NestJS /auth/mfa/verify. */
 export function MfaForm({
@@ -62,6 +63,7 @@ export function MfaForm({
         submit();
       }}
     >
+      <CsrfField />
       <div className="flex flex-col items-center gap-2 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary-text">
           <ShieldCheck className="size-6" aria-hidden />

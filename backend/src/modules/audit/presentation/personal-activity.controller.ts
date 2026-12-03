@@ -9,6 +9,7 @@ import {
   ApiStandardErrors,
 } from '#core/presentation/decorators/api-docs.decorators.js';
 import { CurrentPrincipal } from '#core/presentation/decorators/current-principal.decorator.js';
+import { AllowBeforeMfa } from '#core/presentation/decorators/metadata.decorators.js';
 import type { ApiResult } from '#core/presentation/http/api-response.js';
 import {
   apiSchema,
@@ -107,6 +108,7 @@ const toDto =
 @ApiAuth()
 @ApiStandardErrors()
 @AuthenticatedOnly()
+@AllowBeforeMfa()
 @Controller({ path: 'account/activity', version: '1' })
 export class PersonalActivityController extends BaseController {
   constructor(private readonly activity: PersonalActivityUseCase) {

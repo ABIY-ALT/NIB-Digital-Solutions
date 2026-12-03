@@ -11,6 +11,7 @@ import {
 import { cn } from '@/shared/lib/cn';
 import { Button } from './button';
 import { applyServerError, FormRootError } from './form';
+import { CsrfField } from './csrf-field';
 
 export interface WizardStep<T extends FieldValues> {
   id: string;
@@ -74,6 +75,7 @@ export function Wizard<T extends FieldValues>({
         onSubmit={(e) => (last ? void submit(e) : (e.preventDefault(), void next()))}
         className={cn('space-y-6', className)}
       >
+        <CsrfField />
         <ol
           className="flex flex-wrap items-center gap-2"
           aria-label={labels.stepOf(index + 1, steps.length)}

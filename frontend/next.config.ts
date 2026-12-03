@@ -33,6 +33,13 @@ const nextConfig: NextConfig = {
       { pathname: '/brand/**', search: '' },
     ],
     minimumCacheTTL: 60 * 60 * 24 * 7,
+    // CSP of the optimizer's own responses (the image opened by itself). The
+    // Next.js default (script-src 'none'; frame-src 'none'; sandbox;) has no
+    // default-src, which leaves every other directive open to any origin. An
+    // image needs nothing loaded, so nothing is allowed. Pages that SHOW the
+    // image are governed by their own CSP (proxy.ts), not this one.
+    contentSecurityPolicy:
+      "default-src 'none'; script-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; sandbox;",
   },
   // The optimizer resizes with sharp, whose native libvips libraries are loaded
   // at run time, so file tracing leaves them out of .next/standalone (seen on

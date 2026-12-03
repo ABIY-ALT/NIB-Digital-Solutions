@@ -20,6 +20,7 @@ import { ApprovalsModule } from '#modules/approvals/approvals.module.js';
 import { AuditModule } from '#modules/audit/audit.module.js';
 import { AuthModule } from '#modules/auth/auth.module.js';
 import { JwtAuthGuard } from '#modules/auth/presentation/jwt-auth.guard.js';
+import { MfaEnforcementGuard } from '#modules/auth/presentation/mfa-enforcement.guard.js';
 import { SessionModule } from '#modules/auth/session.module.js';
 import { AuthorizationModule } from '#modules/authorization/authorization.module.js';
 import { ComplianceModule } from '#modules/compliance/compliance.module.js';
@@ -107,6 +108,7 @@ import { ProductReviewsModule } from './modules/product-reviews/product-reviews.
   providers: [
     { provide: APP_GUARD, useClass: AppThrottlerGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: MfaEnforcementGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },
     { provide: APP_INTERCEPTOR, useClass: HttpMetricsInterceptor },
     { provide: APP_INTERCEPTOR, useClass: ResponseEnvelopeInterceptor },

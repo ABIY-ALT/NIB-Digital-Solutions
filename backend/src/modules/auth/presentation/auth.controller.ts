@@ -9,7 +9,11 @@ import {
   ApiStandardErrors,
 } from '#core/presentation/decorators/api-docs.decorators.js';
 import { CurrentPrincipal } from '#core/presentation/decorators/current-principal.decorator.js';
-import { Audit, Public } from '#core/presentation/decorators/metadata.decorators.js';
+import {
+  AllowBeforeMfa,
+  Audit,
+  Public,
+} from '#core/presentation/decorators/metadata.decorators.js';
 import { AuthRateLimit } from '#core/presentation/decorators/rate-limit.decorators.js';
 import type { ApiResult } from '#core/presentation/http/api-response.js';
 import { ApiZodBody, zod } from '#core/presentation/pipes/zod-validation.pipe.js';
@@ -257,6 +261,7 @@ export class AuthController extends BaseController {
   @Post('logout')
   @HttpCode(200)
   @AuthenticatedOnly()
+  @AllowBeforeMfa()
   @ApiAuth()
   @Audit({
     action: 'AUTH_LOGOUT',
@@ -279,6 +284,7 @@ export class AuthController extends BaseController {
 
   @Get('session')
   @AuthenticatedOnly()
+  @AllowBeforeMfa()
   @ApiAuth()
   @ApiOperation({ summary: 'Validate and describe the current session' })
   @ApiEnvelope(200, 'Session info')
@@ -297,6 +303,7 @@ export class AuthController extends BaseController {
 
   @Get('me')
   @AuthenticatedOnly()
+  @AllowBeforeMfa()
   @ApiAuth()
   @ApiOperation({ summary: 'Current user with roles and effective permissions' })
   @ApiEnvelope(200, 'Profile', UserProfileDtoSchema)

@@ -45,6 +45,7 @@ Every error response has this shape:
 | AUTH_MFA_CHALLENGE_INVALID | 401 | MFA challenge expired/unknown |
 | AUTH_MFA_TOO_MANY_ATTEMPTS | 429 | Too many wrong MFA codes |
 | AUTH_MFA_METHOD_UNSUPPORTED | 400 | MFA method not configured |
+| AUTH_MFA_ENROLLMENT_REQUIRED | 403 | The caller holds a role in `MFA_REQUIRED_ROLES` but the session did not pass two-step verification; only sign-out, the profile, session management and authenticator enrolment are allowed until it does |
 | AUTH_EXTERNAL_TOKEN_INVALID | 401 | OIDC ID token rejected |
 | AUTH_EXTERNAL_IDENTITY_UNLINKED | 403 | OIDC identity not linked to a user |
 | AUTH_PROVIDER_UNAVAILABLE | 503 | Identity provider unreachable |

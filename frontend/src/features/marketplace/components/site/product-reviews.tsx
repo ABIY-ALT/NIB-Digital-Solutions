@@ -10,6 +10,7 @@ import { fetchReviews, submissionError, submitReview } from '../../client';
 import type { MarketplaceProduct, PublicProductReview } from '../../types';
 import { Honeypot, SiteButton, SiteInput, SiteTextarea, SiteSkeleton } from './primitives';
 import { Stars } from './ratings';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Product page "Customer reviews": the rating summary (filter by stars), the
@@ -361,6 +362,7 @@ function ReviewForm({ product }: { product: MarketplaceProduct }) {
   const shown = hover || form.rating;
   return (
     <form onSubmit={submit} noValidate className="relative space-y-4">
+      <CsrfField />
       <div>
         <h3 className="text-lg font-bold">{tr('heading', { name: product.name })}</h3>
         <p className="mt-1 text-sm text-charcoal/70">{tr('onlyStars')}</p>

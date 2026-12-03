@@ -12,6 +12,7 @@ import { toast } from '@/shared/ui/toaster';
 import { describeError } from '@/shared/errors/error-messages';
 import { useHeroSettings, useUpdateHeroSettings } from '../hooks/use-hero-slides';
 import type { HeroCarouselSettings, HeroNavigation } from '../types';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 const NAVIGATION: HeroNavigation[] = ['arrows-and-dots', 'dots', 'arrows'];
 const RANGES = {
@@ -74,6 +75,7 @@ export function HeroSettingsCard() {
               });
             }}
           >
+            <CsrfField />
             <fieldset disabled={!editable || update.isPending} className="space-y-5">
               <div className="flex items-start justify-between gap-3">
                 <div>

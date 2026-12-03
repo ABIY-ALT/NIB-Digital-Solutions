@@ -103,6 +103,19 @@ export class AuthSession {
     this.props.lastActivityAt = now;
   }
 
+  /**
+   * The user proved a second factor inside this session (they confirmed an
+   * authenticator app with a valid code), so it counts as MFA-verified.
+   */
+  markMfaVerified(): void {
+    this.props.mfaVerified = true;
+  }
+
+  /** The factor this session was verified with was removed (two-step verification turned off). */
+  revokeMfaVerification(): void {
+    this.props.mfaVerified = false;
+  }
+
   /** Records activity. Returns true when the stored copy should be updated. */
   touch(now: Date, minIntervalSeconds = 60): boolean {
     if (now.getTime() - this.props.lastActivityAt.getTime() < minIntervalSeconds * 1000)

@@ -2,7 +2,12 @@ import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SESSION_COOKIE } from '@/features/auth/api/session-cookie';
 import type { AppCoreSessionData } from '@/features/auth/api/session-data';
-import { CSRF_COOKIE, issueCsrfToken } from '@/infrastructure/security/csrf';
+import {
+  CSRF_COOKIE,
+  CSRF_RENDER_HEADER,
+  isValidCsrfToken,
+  issueCsrfToken,
+} from '@/infrastructure/security/csrf';
 
 const CSRF_SECRET = 'c'.repeat(48);
 
@@ -112,6 +117,36 @@ describe('proxy', () => {
       request('/login', { cookies: { [CSRF_COOKIE]: issueCsrfToken(CSRF_SECRET) } }),
     );
     expect(res.cookies.get(CSRF_COOKIE)).toBeUndefined();
+  });
+
+  it('binds the CSRF token to the session: one from before sign-in is replaced', async () => {
+    session.token = { appcore: { ...data(), backendSessionId: 'sess-9' } };
+    const res = await proxy(
+      request('/profile', {
+        cookies: { ...signedIn, [CSRF_COOKIE]: issueCsrfToken(CSRF_SECRET) },
+      }),
+    );
+    const issued = res.cookies.get(CSRF_COOKIE)?.value;
+    expect(isValidCsrfToken(issued, CSRF_SECRET, 'sess-9')).toBe(true);
+    expect(isValidCsrfToken(issued, CSRF_SECRET)).toBe(false);
+    expect(isValidCsrfToken(issued, CSRF_SECRET, 'sess-other')).toBe(false);
+
+    // The session's own token is kept.
+    const again = await proxy(
+      request('/profile', { cookies: { ...signedIn, [CSRF_COOKIE]: issued! } }),
+    );
+    expect(again.cookies.get(CSRF_COOKIE)).toBeUndefined();
+  });
+
+  it('hands the current CSRF token to server rendering, never a browser-supplied one', async () => {
+    const token = issueCsrfToken(CSRF_SECRET);
+    const res = await proxy(
+      request('/login', {
+        cookies: { [CSRF_COOKIE]: token },
+        headers: { [CSRF_RENDER_HEADER]: 'forged' },
+      }),
+    );
+    expect(res.headers.get(`x-middleware-request-${CSRF_RENDER_HEADER}`)).toBe(token);
   });
 
   it('sends anonymous page requests to sign-in, and API calls get 401', async () => {

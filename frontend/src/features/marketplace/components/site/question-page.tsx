@@ -10,6 +10,7 @@ import { fetchConversation, sendFollowUp, submissionError } from '../../client';
 import type { PublicConversation } from '../../types';
 import { EmptyState, SiteButton, SiteSkeleton, SiteTextarea } from './primitives';
 import { PageHero } from './site-shell';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 const STATUS_STYLE: Record<PublicConversation['status'], string> = {
   open: 'bg-gold-50 text-gold-800 ring-gold-200',
@@ -152,6 +153,7 @@ export function QuestionPage({ reference, token }: { reference: string; token: s
               </p>
             ) : (
               <form onSubmit={submit} noValidate className="mt-10 space-y-4">
+                <CsrfField />
                 <SiteTextarea
                   label={t('followUp')}
                   value={body}

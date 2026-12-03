@@ -31,6 +31,7 @@ import { NotificationList, NotificationToolbar, type SelectMode } from './notifi
 import { NotificationReader } from './notification-reader';
 import { NotificationSidebar } from './notification-sidebar';
 import { PreferencesDialog } from './preferences-dialog';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 const PAGE_SIZE = 25;
 const SHORTCUTS = [
@@ -311,6 +312,7 @@ export function NotificationCenter() {
               p.set({ q: query.trim() || null, page: null, id: null });
             }}
           >
+            <CsrfField />
             <Input
               ref={searchRef}
               value={query}

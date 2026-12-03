@@ -8,6 +8,7 @@ import { SidebarUserCard } from '@/features/auth/components/sidebar-user-card';
 import { UserMenu } from '@/features/auth/components/user-menu';
 import { NotificationBell } from '@/features/notifications/components/notification-bell';
 import { AccountNotices } from '@/features/profile/components/account-notices';
+import { MfaEnrollmentGate } from '@/features/profile/components/mfa-enrollment-gate';
 import { QuickSearch } from '@/features/quick-search/components/quick-search';
 import { hasPermission, hasRole } from '@/features/auth/permissions';
 import { isFeatureEnabled } from '@/infrastructure/config/app-config.schema';
@@ -109,7 +110,7 @@ export default async function AppLayout({ children }: Readonly<{ children: React
         }
       >
         <AccountNotices />
-        {children}
+        <MfaEnrollmentGate>{children}</MfaEnrollmentGate>
       </Layout>
       <SessionGuard
         idleTimeoutSeconds={auth.idleTimeoutMinutes * 60}

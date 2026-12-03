@@ -8,6 +8,20 @@ import { parseKeyRing, type KeyRing } from '@/infrastructure/security/payload-cr
  */
 const bool = z.enum(['true', 'false']).transform((v) => v === 'true');
 
+/** One https origin (scheme + host [+ port]): no wildcard, path or query. */
+const httpsOrigin = z.string().refine(
+  (value) => {
+    try {
+      const url = new URL(value);
+      const bare = value.endsWith('/') ? value.slice(0, -1) : value;
+      return url.protocol === 'https:' && !value.includes('*') && url.origin === bare;
+    } catch {
+      return false;
+    }
+  },
+  { message: 'must be an https origin such as https://media.example.com (no wildcard or path)' },
+);
+
 /** Exported for the CLI (`npm run cli -- env:check`), which validates without starting Next.js. */
 export const serverEnvSchema = z
   .object({
@@ -29,6 +43,23 @@ export const serverEnvSchema = z
     AUTH_OIDC_BACKEND_PROVIDER: z.string().default('oidc'),
     /** Public address of the NIB Digital Solutions website (canonical URLs, sitemap). Default: AUTH_URL. */
     SITE_URL: z.url().optional(),
+    /**
+     * Origins the public marketplace may play demo video FILES from (CSP
+     * media-src), comma-separated, e.g. https://media.example.com. Uploaded
+     * videos (same origin) and YouTube / Vimeo links (embedded players, CSP
+     * frame-src) need nothing here. Empty: same-origin video only.
+     */
+    MARKETPLACE_MEDIA_ORIGINS: z
+      .string()
+      .default('')
+      .transform((value) =>
+        value
+          .split(',')
+          .map((origin) => origin.trim())
+          .filter(Boolean),
+      )
+      .pipe(z.array(httpsOrigin))
+      .transform((origins) => origins.map((origin) => new URL(origin).origin)),
     /** Same value as the backend's TELEGRAM_WEBHOOK_SECRET: Telegram sends it with every webhook call. */
     TELEGRAM_WEBHOOK_SECRET: z
       .string()

@@ -37,4 +37,14 @@ describe('AuthSession', () => {
     expect(s.isIdle(new Date(now.getTime() + 61_000), 60)).toBe(true);
     expect(s.isExpired(new Date(now.getTime() + 3_600_000))).toBe(true);
   });
+
+  it('becomes MFA-verified when a second factor is proved in the session', () => {
+    const s = make();
+    expect(s.mfaVerified).toBe(false);
+    s.markMfaVerified();
+    expect(s.mfaVerified).toBe(true);
+    expect(s.toJSON().mfaVerified).toBe(true);
+    s.revokeMfaVerification();
+    expect(s.mfaVerified).toBe(false);
+  });
 });

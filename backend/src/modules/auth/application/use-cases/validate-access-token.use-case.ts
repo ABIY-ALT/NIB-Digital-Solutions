@@ -47,7 +47,9 @@ export class ValidateAccessTokenUseCase implements UseCase<string, Principal> {
       roles: claims.roles,
       permissions: claims.permissions,
       attributes: claims.attributes,
-      mfaVerified: claims.mfa,
+      // The live session, not the token: the claim is copied from it when the token
+      // is issued, and enrolling an authenticator upgrades the session in place.
+      mfaVerified: session.mfaVerified,
       authMethod: claims.amr,
     };
   }

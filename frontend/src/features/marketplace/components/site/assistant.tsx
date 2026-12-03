@@ -20,6 +20,7 @@ import { ask } from '../../client';
 import type { AssistantAction, AssistantReply, ChatTurn, MarketplaceProduct } from '../../types';
 import { useMarketplace } from './marketplace-provider';
 import { ProductIcon } from './product-card';
+import { CsrfField } from '@/shared/ui/csrf-field';
 
 interface Message extends ChatTurn {
   id: number;
@@ -330,6 +331,7 @@ export function AssistantChat({
           void send(input);
         }}
       >
+        <CsrfField />
         <div className="flex items-end gap-2 rounded-2xl border border-line bg-white p-1.5 pl-3.5 transition focus-within:border-brown-300 focus-within:ring-4 focus-within:ring-brown-50">
           <textarea
             ref={inputRef}
