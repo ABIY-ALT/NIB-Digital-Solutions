@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { apiSchema } from '#core/presentation/openapi/api-schema.js';
-import { SCREEN_VARIANTS } from '#modules/marketplace/domain/marketplace.constants.js';
+import {
+  DOC_AUDIENCES,
+  SCREEN_VARIANTS,
+} from '#modules/marketplace/domain/marketplace.constants.js';
 import type { DigitalProduct } from '../domain/digital-product.entity.js';
 
 /**
@@ -86,7 +89,15 @@ export type ProductContentDto = z.infer<typeof ProductContentSchema.zod>;
 
 export const DocSectionSchema = apiSchema(
   'ProductDocSection',
-  z.object({ title: line(120), body: line(4000) }),
+  z.object({
+    title: line(120),
+    body: line(4000),
+    /**
+     * "internal" (staff only, the default when left out) or "public" (approved
+     * by staff for the public website assistant).
+     */
+    audience: z.enum(DOC_AUDIENCES).optional(),
+  }),
 );
 
 export const EMPTY_CONTENT: ProductContentDto = {

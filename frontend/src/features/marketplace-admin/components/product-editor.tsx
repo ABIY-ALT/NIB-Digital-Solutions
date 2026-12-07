@@ -1311,7 +1311,7 @@ export function ProductEditor({ id }: { id: string | null }) {
                 items={d.documentation}
                 onChange={(documentation) => set({ documentation })}
                 addLabel={t('add.doc')}
-                create={() => ({ title: '', body: '' })}
+                create={() => ({ title: '', body: '', audience: 'internal' as const })}
                 render={(doc, u) => (
                   <div className="space-y-3">
                     <Input
@@ -1329,6 +1329,21 @@ export function ProductEditor({ id }: { id: string | null }) {
                       value={doc.body}
                       onChange={(e) => u({ body: e.target.value })}
                     />
+                    {/* Internal (staff only) unless approved here: only approved sections reach the public assistant. */}
+                    <label className="flex items-start gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        className="mt-0.5"
+                        checked={doc.audience === 'public'}
+                        onChange={(e) => u({ audience: e.target.checked ? 'public' : 'internal' })}
+                      />
+                      <span>
+                        {t('fields.docPublic')}
+                        <span className="block text-xs text-muted-foreground">
+                          {t('fields.docPublicHint')}
+                        </span>
+                      </span>
+                    </label>
                   </div>
                 )}
               />

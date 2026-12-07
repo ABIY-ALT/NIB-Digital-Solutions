@@ -3,6 +3,7 @@ import { ValidationError, type FieldIssue } from '#core/domain/errors/app-error.
 import {
   AVAILABILITIES,
   DEPLOYMENTS,
+  type DocAudience,
   HEX_COLOUR,
   isOneOf,
   PLATFORMS,
@@ -21,11 +22,23 @@ const TAXONOMY_CODE = /^[a-z0-9][a-z0-9_.-]{0,63}$/;
  */
 export type ProductContent = Record<string, unknown>;
 
-/** Approved internal documentation section (assistant knowledge, staff only). */
+/**
+ * Product documentation section. Staff only unless its audience is "public":
+ * only sections staff approved for the public are given to the website
+ * assistant (see publicDocumentation).
+ */
 export interface DocSection {
   title: string;
   body: string;
+  audience: DocAudience;
 }
+
+/** A section as written: without an audience it is internal. */
+export type DocSectionInput = Omit<DocSection, 'audience'> & { audience?: string };
+
+/** Anything but an explicit "public" is internal, so nothing reaches the public by default. */
+export const docAudienceOf = (value: unknown): DocAudience =>
+  value === 'public' ? 'public' : 'internal';
 
 export interface DigitalProductProps {
   slug: string;
@@ -76,7 +89,7 @@ export interface DigitalProductInput {
   platforms?: string[];
   keyFeatures?: string[];
   content?: ProductContent;
-  documentation?: DocSection[];
+  documentation?: DocSectionInput[];
   releaseDate?: string | null;
   developerId?: string | null;
   backupDeveloperId?: string | null;
@@ -193,7 +206,11 @@ export class DigitalProduct extends BaseEntity {
     }
     const content = input.content ?? {};
     const documentation = (input.documentation ?? [])
-      .map((d) => ({ title: d.title.trim(), body: d.body.trim() }))
+      .map((d) => ({
+        title: d.title.trim(),
+        body: d.body.trim(),
+        audience: docAudienceOf(d.audience),
+      }))
       .filter((d) => d.title || d.body);
     if (JSON.stringify(content).length + JSON.stringify(documentation).length > MAX_CONTENT_BYTES) {
       issues.push({ field: 'content', message: 'Page content is too large' });
@@ -351,6 +368,10 @@ export class DigitalProduct extends BaseEntity {
   }
   get documentation(): DocSection[] {
     return this.props.documentation.map((d) => ({ ...d }));
+  }
+  /** The sections staff approved for the public (the website assistant's knowledge). */
+  get publicDocumentation(): DocSection[] {
+    return this.documentation.filter((d) => d.audience === 'public');
   }
   get isPublished(): boolean {
     return this.props.status === 'published';

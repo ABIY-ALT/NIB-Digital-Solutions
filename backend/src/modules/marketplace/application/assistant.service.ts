@@ -131,21 +131,71 @@ function describe(p: DigitalProduct, names: Names): string {
     `Integrations: ${c.integrations.join('; ')}. Notes: ${c.integrationNotes}`,
     `Demo video: ${c.demo ? `yes, ${c.demo.duration}` : 'no recorded demo yet; live demos available'}`,
     `FAQs:\n${c.faqs.map((f) => `- Q: ${f.question} A: ${f.answer}`).join('\n')}`,
-    `Approved documentation:\n${p.documentation.map((d) => `- ${d.title}: ${d.body}`).join('\n') || '- none'}`,
+    // Only sections staff approved for the public: internal documentation never enters the prompt.
+    `Approved documentation:\n${p.publicDocumentation.map((d) => `- ${d.title}: ${d.body}`).join('\n') || '- none'}`,
   ].join('\n');
 }
 
+/** Consecutive words enough to identify a passage of a document (about one clause). */
+const PASSAGE_WORDS = 8;
+const wordSegmenter = new Intl.Segmenter('en', { granularity: 'word' });
+
+/** Every run of PASSAGE_WORDS consecutive words of a text, case and punctuation ignored. */
+function passagesOf(text: string): string[] {
+  const words: string[] = [];
+  for (const s of wordSegmenter.segment(text.normalize('NFKC').toLowerCase()))
+    if (s.isWordLike) words.push(s.segment);
+  const passages: string[] = [];
+  for (let i = 0; i + PASSAGE_WORDS <= words.length; i++)
+    passages.push(words.slice(i, i + PASSAGE_WORDS).join(' '));
+  return passages;
+}
+
+/**
+ * Passages of internal (staff-only) documentation that appear nowhere in the
+ * public knowledge base: a reply containing one can only repeat internal
+ * documentation.
+ */
+function internalPassagesOf(products: DigitalProduct[], publicKnowledge: string): Set<string> {
+  const known = new Set(passagesOf(publicKnowledge));
+  const internal = new Set<string>();
+  for (const p of products)
+    for (const d of p.documentation)
+      if (d.audience !== 'public')
+        for (const passage of passagesOf(`${d.title}. ${d.body}`))
+          if (!known.has(passage)) internal.add(passage);
+  return internal;
+}
+
+/** The answer to a request the assistant does not serve. */
+const declined = (): AssistantReply => ({
+  text: "I can't help with that request. I'm happy to answer questions about our digital products or connect you with our team.",
+  products: [],
+  actions: [{ kind: 'inquiry', label: 'Contact the team' }],
+  sources: [],
+  grounded: false,
+});
+
 /**
  * Grounded product assistant backed by Claude. The knowledge base is the
- * published catalog plus each product's approved documentation (read here,
- * server-side; documentation is never sent to browsers). Replies are
- * constrained to a JSON schema and re-validated against the catalog.
+ * published catalog plus the documentation sections staff approved for the
+ * public (audience "public"). Internal, staff-only documentation is never put
+ * in the prompt: prompt instructions are not an access control. As a second
+ * safeguard, a reply that repeats a passage of internal documentation is
+ * withheld. Replies are constrained to a JSON schema and re-validated against
+ * the catalog.
  */
 @Injectable()
 export class MarketplaceAssistantService {
   private readonly logger = new Logger(MarketplaceAssistantService.name);
   private readonly client: Anthropic | null;
-  private cache: { at: number; prompt: string; slugs: Set<string> } | null = null;
+  private cache: {
+    at: number;
+    prompt: string;
+    slugs: Set<string>;
+    /** Passages only internal documentation contains (output check, never sent). */
+    internal: Set<string>;
+  } | null = null;
 
   constructor(
     @Inject(APP_CONFIG) private readonly config: AppConfig,
@@ -166,10 +216,12 @@ export class MarketplaceAssistantService {
       industries: new Map(industries.map((e) => [e.id, e.name])),
       needs: new Map(needs.map((e) => [e.id, e.name])),
     };
+    const prompt = `${RULES}\n\n# Knowledge base\n${products.map((p) => describe(p, names)).join('\n\n')}`;
     this.cache = {
       at: Date.now(),
-      prompt: `${RULES}\n\n# Knowledge base\n${products.map((p) => describe(p, names)).join('\n\n')}`,
+      prompt,
       slugs: new Set(products.map((p) => p.slug)),
+      internal: internalPassagesOf(products, prompt),
     };
     return this.cache;
   }
@@ -227,15 +279,7 @@ export class MarketplaceAssistantService {
       throw new ExternalServiceError(ErrorCode.EXTERNAL_SERVICE_UNAVAILABLE, 'assistant', error);
     }
 
-    if (response.stop_reason === 'refusal') {
-      return {
-        text: "I can't help with that request. I'm happy to answer questions about our digital products or connect you with our team.",
-        products: [],
-        actions: [{ kind: 'inquiry', label: 'Contact the team' }],
-        sources: [],
-        grounded: false,
-      };
-    }
+    if (response.stop_reason === 'refusal') return declined();
     const block = response.content.find(
       (b): b is Anthropic.Beta.BetaTextBlock => b.type === 'text',
     );
@@ -244,7 +288,7 @@ export class MarketplaceAssistantService {
       throw new ExternalServiceError(ErrorCode.EXTERNAL_SERVICE_ERROR, 'assistant');
 
     const r = parsed.data;
-    return {
+    const reply: AssistantReply = {
       text: cleanText(r.text, 4000),
       products: r.products.filter((s) => kb.slugs.has(s)).slice(0, 4),
       actions: r.actions
@@ -258,6 +302,14 @@ export class MarketplaceAssistantService {
       sources: r.sources.map((s) => cleanText(s, 120)).slice(0, 4),
       grounded: r.grounded,
     };
+    // Output check: internal documentation is not in the prompt, so this should
+    // never match; if a reply still repeats it, the visitor does not get it.
+    const shown = [reply.text, ...reply.sources, ...reply.actions.map((a) => a.label)];
+    if (shown.some((t) => passagesOf(t).some((p) => kb.internal.has(p)))) {
+      this.logger.warn('Assistant reply withheld: it repeats internal product documentation');
+      return declined();
+    }
+    return reply;
   }
 }
 

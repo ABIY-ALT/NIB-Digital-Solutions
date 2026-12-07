@@ -9,6 +9,7 @@ import {
 import { PrismaService, type DbClient } from '#core/infrastructure/prisma/prisma.service.js';
 import {
   DigitalProduct,
+  docAudienceOf,
   type DocSection,
   type ProductContent,
 } from '../domain/digital-product.entity.js';
@@ -26,7 +27,7 @@ const asDocs = (v: Prisma.JsonValue): DocSection[] =>
         !Array.isArray(d) &&
         typeof d.title === 'string' &&
         typeof d.body === 'string'
-          ? [{ title: d.title, body: d.body }]
+          ? [{ title: d.title, body: d.body, audience: docAudienceOf(d.audience) }]
           : [],
       )
     : [];

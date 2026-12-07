@@ -129,6 +129,23 @@ describe('envSchema', () => {
     ).toEqual([]);
   });
 
+  it('refuses a NUL character in the database URL (pg-protocol startup parameters)', () => {
+    for (const url of [
+      'postgresql://app@localhost:5432/appcore%00search_path%00evil',
+      'postgresql://app@localhost:5432/appcore?application_name=a%00options',
+      'postgresql://app@localhost:5432/appcore?options=%2D%2D%00',
+    ]) {
+      expect(problems({ ...base, DATABASE_URL: url }), url).toEqual(['DATABASE_URL']);
+    }
+    // Other percent-encoding (a password with @, TLS options) is unaffected.
+    expect(
+      problems({
+        ...base,
+        DATABASE_URL: 'postgresql://app:p%40ss%2500@db.internal:5432/appcore?sslmode=verify-full',
+      }),
+    ).toEqual([]);
+  });
+
   it('lists every problem in one readable error', () => {
     expect(() => validateEnv({})).toThrow(
       /Invalid AppCore backend configuration:\n {2}• DATABASE_URL/,

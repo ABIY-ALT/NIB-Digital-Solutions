@@ -31,7 +31,7 @@ export function AccountNotices() {
     }
   }, []);
 
-  if (!profile || pathname.startsWith('/profile')) return null;
+  if (!profile || pathname === '/profile' || pathname.startsWith('/profile/')) return null;
   const dismiss = (id: string) => {
     const next = [...dismissed, id];
     setDismissed(next);

@@ -102,7 +102,19 @@ const envFields = z.object({
   /** Where log lines go. The CLI uses stderr so stdout carries only command output. */
   LOG_STREAM: z.enum(['stdout', 'stderr']).default('stdout'),
 
-  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  /**
+   * pg-protocol writes the connection parameters it reads from this URL
+   * (database, user, application_name, options, …) as NUL-terminated strings,
+   * without checking them for NUL (CVE-2026-142201): an embedded NUL would end
+   * one parameter and start another, such as search_path. The URL comes only
+   * from the deployment, never from a request; a NUL in it, raw or
+   * percent-encoded, is still refused before the client ever sees it.
+   */
+  DATABASE_URL: z
+    .url({ protocol: /^postgres(ql)?$/ })
+    .refine((v) => !v.includes('\0') && !/%00/i.test(v), {
+      message: 'must not contain a NUL character (%00)',
+    }),
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(200).default(10),
   /**
    * Longest an interactive transaction may stay open (Prisma's default: 5 s).

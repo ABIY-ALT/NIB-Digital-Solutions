@@ -17,6 +17,12 @@ export const UPCOMING_AVAILABILITIES = ['coming_soon', 'in_development'] as cons
 export const SUPPORT_STATUSES = ['active', 'limited', 'paused'] as const;
 export const DEPLOYMENTS = ['cloud', 'on_premise', 'hybrid'] as const;
 export const PLATFORMS = ['web', 'android', 'ios', 'ussd'] as const;
+/**
+ * Who may read a product documentation section. "internal" (the default) is
+ * staff only; "public" is approved by staff for the public website assistant.
+ */
+export const DOC_AUDIENCES = ['internal', 'public'] as const;
+export type DocAudience = (typeof DOC_AUDIENCES)[number];
 
 // Industries and business needs are managed reference data ("marketplace-industries",
 // "marketplace-needs"), shipped by migration 20261104120000_marketplace_taxonomy.

@@ -53,7 +53,27 @@ describe('DigitalProduct', () => {
       },
       null,
     );
-    expect(p.documentation).toEqual([{ title: 'Onboarding', body: 'Setup steps' }]);
+    expect(p.documentation).toEqual([
+      { title: 'Onboarding', body: 'Setup steps', audience: 'internal' },
+    ]);
+  });
+
+  it('keeps documentation internal unless staff mark it public', () => {
+    const p = DigitalProduct.create(
+      {
+        ...valid,
+        documentation: [
+          { title: 'Pricing', body: 'Internal terms' },
+          { title: 'Pilot', body: 'Pilot clinics', audience: 'PUBLIC' },
+          { title: 'Onboarding', body: 'Setup steps', audience: 'public' },
+        ],
+      },
+      null,
+    );
+    expect(p.documentation.map((d) => d.audience)).toEqual(['internal', 'internal', 'public']);
+    expect(p.publicDocumentation).toEqual([
+      { title: 'Onboarding', body: 'Setup steps', audience: 'public' },
+    ]);
   });
 
   it('bounds the size of page content', () => {

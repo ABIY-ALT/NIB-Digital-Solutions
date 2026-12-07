@@ -22,7 +22,9 @@ export function MfaEnrollmentGate({ children }: Readonly<{ children: ReactNode }
   const pathname = usePathname();
   const { data: profile } = useProfile();
 
-  if (!profile?.mfaRequired || pathname.startsWith('/profile')) return children;
+  // Bounded match: "/profile" and its sub-paths only, never a look-alike such as "/profile-x".
+  const onProfile = pathname === '/profile' || pathname.startsWith('/profile/');
+  if (!profile?.mfaRequired || onProfile) return children;
 
   return (
     <EmptyState

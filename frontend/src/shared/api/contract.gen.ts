@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Hash of the contract this file was generated from. */
-export const CONTRACT_HASH = 'e3ac1932af6c8e03';
+export const CONTRACT_HASH = 'bf9e3db1cc1b93c4';
 
 export interface ApprovalPolicyEntry {
   action: string;
@@ -314,10 +314,11 @@ export interface DigitalProduct {
   customizable: boolean;
   deployment: Array<"cloud" | "on_premise" | "hybrid">;
   developerId: string | null;
-  documentation: {
+  documentation: Array<{
+    audience?: "internal" | "public";
     body: string;
     title: string;
-  }[];
+  }>;
   featured: boolean;
   icon: string | null;
   id: string;
@@ -908,6 +909,7 @@ export interface ProductDeveloper {
 }
 
 export interface ProductDocSection {
+  audience?: "internal" | "public";
   body: string;
   title: string;
 }
@@ -1891,10 +1893,11 @@ export interface ApiOperations {
       customizable?: boolean;
       deployment?: Array<"cloud" | "on_premise" | "hybrid">;
       developerId?: string | null;
-      documentation?: {
+      documentation?: Array<{
+        audience?: "internal" | "public";
         body: string;
         title: string;
-      }[];
+      }>;
       featured?: boolean;
       icon?: string | null;
       industries?: string[];
@@ -1982,10 +1985,11 @@ export interface ApiOperations {
       customizable?: boolean;
       deployment?: Array<"cloud" | "on_premise" | "hybrid">;
       developerId?: string | null;
-      documentation?: {
+      documentation?: Array<{
+        audience?: "internal" | "public";
         body: string;
         title: string;
-      }[];
+      }>;
       featured?: boolean;
       icon?: string | null;
       industries?: string[];

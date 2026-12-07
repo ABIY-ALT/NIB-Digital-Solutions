@@ -464,7 +464,8 @@ model DigitalProduct {
   keyFeatures   String[] @default([]) @map("key_features")
   /// Public page content: benefits, modules, screenshots, demo, targetCustomers, integrations, integrationNotes, faqs, screenLabels.
   content       Json     @default("{}")
-  /// Approved internal documentation for the assistant. Never returned by the public API.
+  /// Product documentation sections [{ title, body, audience }]. Staff only, never returned by the
+  /// public API; only sections with audience "public" are given to the public website assistant.
   documentation Json     @default("[]")
 
   // Launch planning and developer support (hand-written)

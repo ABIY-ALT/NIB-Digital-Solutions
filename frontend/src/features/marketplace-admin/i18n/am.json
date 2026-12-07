@@ -132,6 +132,8 @@
         "answer": "Answer",
         "docTitle": "Section title",
         "docBody": "Approved content",
+        "docPublic": "Approved for the public website assistant",
+        "docPublicHint": "Website visitors can read this section through the assistant. Leave it unticked for internal, staff-only information.",
         "releaseDate": "Expected release date",
         "developer": "Assigned developer",
         "backupDeveloper": "Backup developer",
@@ -155,8 +157,8 @@
         "faqs": "Frequently asked questions",
         "faqsHint": "Shown on the product page and used by the assistant.",
         "docs": "Approved product documentation",
-        "docsHint": "Internal knowledge the AI assistant answers from. Never shown on the website; readable only by staff and the assistant service.",
-        "docsWarning": "Only add information approved for customers. The assistant may quote it verbatim."
+        "docsHint": "Product knowledge for staff. Never shown on the website. A section reaches the public website assistant only when you approve it for the public.",
+        "docsWarning": "Approve a section for the public only if customers may read it: the assistant may quote it verbatim. Unapproved sections stay internal."
       },
       "add": {
         "benefit": "Add benefit",

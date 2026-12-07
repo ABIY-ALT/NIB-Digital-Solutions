@@ -82,7 +82,10 @@ export const DigitalProductDto = apiSchema(
     platforms: z.array(z.enum(PLATFORMS)),
     keyFeatures: z.array(z.string()),
     content: ProductContentSchema.zod,
-    /** Approved internal documentation (staff only; never in the public catalog). */
+    /**
+     * Product documentation (staff API only; never in the public catalog). Only
+     * sections with audience "public" are given to the public website assistant.
+     */
     documentation: z.array(DocSectionSchema.zod),
     /** Expected release (YYYY-MM-DD) of an upcoming product. */
     releaseDate: z.iso.date().nullable(),

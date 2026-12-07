@@ -33,7 +33,14 @@ const createBody = z.object({
     .refine((v) => JSON.stringify(v).length <= 200_000, 'Page content is too large')
     .optional(),
   documentation: z
-    .array(z.object({ title: z.string().max(120), body: z.string().max(4000) }))
+    .array(
+      z.object({
+        title: z.string().max(120),
+        body: z.string().max(4000),
+        /** "public" only when staff approved the section for the public assistant. */
+        audience: z.enum(['internal', 'public']).optional(),
+      }),
+    )
     .max(30)
     .optional(),
   /** Launch planning and developer support (the backend validates the values). */
@@ -69,7 +76,14 @@ const updateBody = z.object({
     .refine((v) => JSON.stringify(v).length <= 200_000, 'Page content is too large')
     .optional(),
   documentation: z
-    .array(z.object({ title: z.string().max(120), body: z.string().max(4000) }))
+    .array(
+      z.object({
+        title: z.string().max(120),
+        body: z.string().max(4000),
+        /** "public" only when staff approved the section for the public assistant. */
+        audience: z.enum(['internal', 'public']).optional(),
+      }),
+    )
     .max(30)
     .optional(),
   /** Launch planning and developer support (the backend validates the values). */

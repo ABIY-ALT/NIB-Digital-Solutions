@@ -205,8 +205,9 @@ export function track(
 }
 
 /**
- * Asks the hosted assistant (Claude, grounded in the catalog and approved
- * documentation). If it is not configured or unavailable, answers with the
+ * Asks the hosted assistant (Claude, grounded in the catalog and the
+ * documentation staff approved for the public; internal documentation never
+ * reaches it). If it is not configured or unavailable, answers with the
  * on-device engine over the public catalog instead. A message with personal
  * data (account or card numbers, PINs, contact details) never leaves the
  * browser: the on-device engine answers it, and it is left out of the

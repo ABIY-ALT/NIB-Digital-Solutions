@@ -187,6 +187,36 @@ describe('proxy', () => {
     expect((await proxy(request('/api/demo-requests'))).status).toBe(401);
   });
 
+  it('matches public routes exactly or by whole path segment, never by bare prefix', async () => {
+    // A path that only starts with the text of a public route (the partial
+    // string comparison of next-auth's withAuth, CWE-187) gets no exemption.
+    for (const path of [
+      '/api/authx',
+      '/api/auth-admin/users',
+      '/api/auth.json',
+      '/api/marketplacex/leads',
+      '/api/marketplace-admin',
+      '/api/healthz',
+      '/api/locales',
+      '/api/telegram/webhooks',
+    ]) {
+      const res = await proxy(request(path, { method: 'POST' }));
+      expect(res.status, path).toBe(401);
+    }
+    // Look-alike pages are not served either: the page-not-found, or sign-in for staff pages.
+    for (const path of ['/login-admin', '/loginx', '/forbidden-users', '/reset-passwords']) {
+      const res = await proxy(request(path));
+      expect(res.headers.get('x-middleware-rewrite'), path).toContain('/__page-not-found');
+    }
+    expect(new URL((await proxy(request('/users'))).headers.get('location')!).pathname).toBe(
+      '/login',
+    );
+    // The real public routes and their sub-paths are still public.
+    for (const path of ['/login', '/api/auth/session', '/api/marketplace/catalog', '/api/health']) {
+      expect((await proxy(request(path))).status, path).toBe(200);
+    }
+  });
+
   it('answers an anonymous unknown page with the page-not-found, never the staff sign-in', async () => {
     let res = await proxy(request('/prodcts/old-link'));
     expect(res.status).not.toBe(307);

@@ -1534,6 +1534,13 @@
             "items": {
               "additionalProperties": false,
               "properties": {
+                "audience": {
+                  "enum": [
+                    "internal",
+                    "public"
+                  ],
+                  "type": "string"
+                },
                 "body": {
                   "maxLength": 4000,
                   "type": "string"
@@ -4614,6 +4621,13 @@
       "ProductDocSection": {
         "additionalProperties": false,
         "properties": {
+          "audience": {
+            "enum": [
+              "internal",
+              "public"
+            ],
+            "type": "string"
+          },
           "body": {
             "maxLength": 4000,
             "type": "string"
@@ -20522,6 +20536,13 @@
                   "documentation": {
                     "items": {
                       "properties": {
+                        "audience": {
+                          "enum": [
+                            "internal",
+                            "public"
+                          ],
+                          "type": "string"
+                        },
                         "body": {
                           "maxLength": 4000,
                           "type": "string"
@@ -21811,6 +21832,13 @@
                   "documentation": {
                     "items": {
                       "properties": {
+                        "audience": {
+                          "enum": [
+                            "internal",
+                            "public"
+                          ],
+                          "type": "string"
+                        },
                         "body": {
                           "maxLength": 4000,
                           "type": "string"
