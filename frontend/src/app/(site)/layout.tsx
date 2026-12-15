@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import type { ReactNode } from 'react';
 import { siteUrl } from '@/features/marketplace/api/site-url';
 import { SiteFrame } from './site-frame';

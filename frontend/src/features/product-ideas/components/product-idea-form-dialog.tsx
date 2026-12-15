@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Handshake } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useAllProductCategories } from '@/features/product-categories/hooks/use-product-categories';

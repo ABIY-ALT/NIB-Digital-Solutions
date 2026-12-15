@@ -1,7 +1,7 @@
 'use client';
 
 import { ShieldCheck } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useId } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { Label, Textarea } from '@/shared/ui/input';

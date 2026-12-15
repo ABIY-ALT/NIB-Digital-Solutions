@@ -8,7 +8,7 @@ import {
   type InfiniteData,
   type QueryClient,
 } from '@tanstack/react-query';
-import { useLocale } from 'next-intl';
+import { useLocale } from 'use-intl';
 import { useMemo, useState } from 'react';
 import { apiFetch } from '@/infrastructure/api/api-fetch';
 import { fuzzyFilter } from '@/shared/lib/fuzzy';

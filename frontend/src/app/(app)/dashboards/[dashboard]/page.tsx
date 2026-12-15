@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { Prefetch } from '@/features/auth/api/prefetch';
 import { requireUser } from '@/features/auth/api/session';
 import {

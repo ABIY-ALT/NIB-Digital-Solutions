@@ -5,8 +5,6 @@ import { ApiFailure, mockApi, navigation, renderApp } from '@/testing/render';
 import { LoginForm } from './login-form';
 
 vi.mock('next/navigation', async () => (await import('@/testing/render')).nextNavigationModule());
-const sso = vi.hoisted(() => vi.fn());
-vi.mock('next-auth/react', () => ({ signIn: sso }));
 
 const form = (props: Partial<Parameters<typeof LoginForm>[0]> = {}) => (
   <LoginForm ssoEnabled={false} ssoName="Entra ID" credentialStorage="block" {...props} />
@@ -93,11 +91,19 @@ describe('LoginForm', () => {
   });
 
   it('offers help or a reset link for a forgotten password, and single sign-on', async () => {
+    // The server prepares the round trip and answers with the provider's address.
+    const api = mockApi({
+      'POST /api/auth/signin/oidc': { url: 'https://idp.example/authorize?state=s' },
+    });
+    const ssoStarts = () =>
+      api.calls.filter((c) => c.method === 'POST' && c.path === '/api/auth/signin/oidc');
     const view = renderApp(form({ ssoEnabled: true, callbackUrl: '/roles' }));
     fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
     expect(await screen.findByText('Reset your password')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Sign in with Entra ID' }));
-    await waitFor(() => expect(sso).toHaveBeenCalledWith('oidc', { redirectTo: '/roles' }));
+    await waitFor(() =>
+      expect(ssoStarts().map((c) => c.body)).toEqual([{ callbackUrl: '/roles' }]),
+    );
     view.unmount();
 
     renderApp(form({ ssoEnabled: true, forgotPasswordUrl: '/forgot-password' }));
@@ -105,6 +111,15 @@ describe('LoginForm', () => {
       '/forgot-password',
     );
     fireEvent.click(screen.getByRole('button', { name: 'Sign in with Entra ID' }));
-    await waitFor(() => expect(sso).toHaveBeenLastCalledWith('oidc', { redirectTo: '/dashboard' }));
+    await waitFor(() => expect(ssoStarts().at(-1)?.body).toEqual({ callbackUrl: '/dashboard' }));
+  });
+
+  it('explains a single sign-on that could not start', async () => {
+    mockApi({ 'POST /api/auth/signin/oidc': new ApiFailure(503, 'unavailable', 'Unavailable') });
+    renderApp(form({ ssoEnabled: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in with Entra ID' }));
+    expect(
+      await screen.findByText('Sign-in is temporarily unavailable. Please try again shortly.'),
+    ).toBeTruthy();
   });
 });

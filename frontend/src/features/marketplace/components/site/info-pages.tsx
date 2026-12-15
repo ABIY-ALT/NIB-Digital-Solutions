@@ -12,7 +12,7 @@ import {
   Target,
   Workflow,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { InquiryForm } from './forms';
 import { ClosingCta } from './home-page';
 import { ContactDetails } from './home-sections';

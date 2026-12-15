@@ -1,7 +1,7 @@
 'use client';
 
 import { Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/shared/lib/cn';
 import type { MarketplaceProduct } from '../../types';

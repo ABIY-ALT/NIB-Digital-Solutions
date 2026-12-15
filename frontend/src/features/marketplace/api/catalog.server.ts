@@ -1,6 +1,6 @@
 import 'server-only';
 import { unstable_rethrow } from 'next/navigation';
-import { getLocale } from 'next-intl/server';
+import { getLocale } from '@/infrastructure/i18n/server';
 import { cache } from 'react';
 import { backend } from '@/infrastructure/api/backend';
 import { logger } from '@/infrastructure/logging/logger';

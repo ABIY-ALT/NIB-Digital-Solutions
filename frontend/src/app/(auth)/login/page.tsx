@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import type { SignInErrorCode } from '@/features/auth/types';
 import { LoginForm } from '@/features/auth/components/login-form';
 import { appConfig } from '@/infrastructure/config/app.config';

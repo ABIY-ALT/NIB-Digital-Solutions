@@ -13,7 +13,7 @@ import {
   Timer,
   Truck,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { Badge, type BadgeTone } from '@/shared/ui/badge';
 import { BarChart, DonutChart, SemiGauge, StackedBar } from '@/shared/ui/charts';

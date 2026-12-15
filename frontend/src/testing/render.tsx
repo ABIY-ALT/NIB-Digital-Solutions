@@ -7,7 +7,7 @@ import {
   screen,
   type RenderResult,
 } from '@testing-library/react';
-import { NextIntlClientProvider } from 'next-intl';
+import { IntlProvider } from 'use-intl';
 import type { ReactElement } from 'react';
 import { afterEach, vi } from 'vitest';
 import { PermissionsProvider } from '@/features/auth/components/permissions-provider';
@@ -138,7 +138,7 @@ export function renderApp(
   }: RenderAppOptions = {},
 ): RenderResult & { client: QueryClient } {
   const result = render(
-    <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+    <IntlProvider locale="en" messages={messages} timeZone="UTC">
       <QueryClientProvider client={client}>
         <PermissionsProvider user={user === undefined ? testUser(permissions) : user}>
           <FeatureFlagsProvider flags={flags}>
@@ -148,7 +148,7 @@ export function renderApp(
           </FeatureFlagsProvider>
         </PermissionsProvider>
       </QueryClientProvider>
-    </NextIntlClientProvider>,
+    </IntlProvider>,
   );
   return Object.assign(result, { client });
 }

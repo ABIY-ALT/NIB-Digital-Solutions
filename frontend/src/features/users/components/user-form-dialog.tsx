@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, Pencil, UserPlus } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch, type FieldPath, type FieldValues } from 'react-hook-form';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';

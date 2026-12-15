@@ -2,7 +2,7 @@
 
 import { Database, Eye, EyeOff, Lock, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMemo, useState } from 'react';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';
 import { PendingApprovalBadge } from '@/features/approvals/components/approval-status';

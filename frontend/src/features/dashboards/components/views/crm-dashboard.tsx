@@ -15,7 +15,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useState, type ReactNode } from 'react';
 import { Badge, type BadgeTone } from '@/shared/ui/badge';
 import { DonutChart, FunnelChart, RadarChart, TrendChart } from '@/shared/ui/charts';

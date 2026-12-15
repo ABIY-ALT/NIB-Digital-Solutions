@@ -1,4 +1,4 @@
-import { getLocale } from 'next-intl/server';
+import { getLocale } from '@/infrastructure/i18n/server';
 import { z } from 'zod';
 import { apiRoute, listParamsOf, parseWith, readJson } from '@/features/auth/api/api-route';
 import { resourceRoutes } from '@/features/auth/api/resource-routes';

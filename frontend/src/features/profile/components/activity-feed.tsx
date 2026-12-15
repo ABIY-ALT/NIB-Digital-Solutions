@@ -14,7 +14,7 @@ import {
   UserPen,
   type LucideIcon,
 } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useActionLabel, useFieldLabel } from '@/features/audit/components/audit-labels';
 import { formatDate } from '@/shared/lib/format';
 import { parseUserAgent } from '@/shared/lib/user-agent';

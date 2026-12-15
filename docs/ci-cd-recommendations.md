@@ -477,7 +477,7 @@ Keep `dev` and `staging` in the keep list: they hold the current releases, and e
 | Advisory | Package | Fix |
 | --- | --- | --- |
 | SNYK-JS-NODEMAILER-21663365, -21663367, -21663373 (high, interpretation conflicts in the address parser) | `nodemailer` 10.0.13 (direct dependency, backend) | 10.1.7 in `backend/package.json` and the lockfile |
-| SNYK-JS-PICOMATCH-21248802 (high, ReDoS) | `picomatch` 4.0.7: dev-only in `backend/` (`vite`, Nest CLI); in `frontend/` under `next-intl` → `@parcel/watcher`, which is not in the runtime image | no fixed version exists: ignored until 2027-01-27 in `backend/.snyk` and `frontend/.snyk`, with the reasons |
+| SNYK-JS-PICOMATCH-21248802 (high, ReDoS) | `picomatch` 4.0.7: dev-only in `backend/` (`vite`, Nest CLI); in `frontend/` under `next-intl` → `@parcel/watcher`, which is not in the runtime image | no fixed version exists: ignored until 2027-01-27 in `backend/.snyk` and `frontend/.snyk`, with the reasons. Later, next-intl was replaced by `use-intl`: picomatch left the frontend's production dependencies and the `frontend/.snyk` ignore was removed |
 
 - **10.1.7, not 10.1.4.** 10.1.4 fixes the advisories by rewriting the address parser; 10.1.5 to 10.1.7, released the same day, fix that rewrite. All four are 9 days old and published from GitHub with npm provenance (the security exception to the two-week rule, as above).
 - **Only the `nodemailer` entries changed** in the backend lockfile, as before.

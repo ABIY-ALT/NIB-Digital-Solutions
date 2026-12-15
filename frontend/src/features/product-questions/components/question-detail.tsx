@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Headset, Mail, MessageSquare, Send } from 'lucide-react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useState } from 'react';
 import { usePermissions } from '@/features/auth/components/permissions-provider';
 import { describeError } from '@/shared/errors/error-messages';

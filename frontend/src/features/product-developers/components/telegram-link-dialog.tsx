@@ -2,7 +2,7 @@
 
 import { useMutation } from '@tanstack/react-query';
 import { Copy, ExternalLink, Send } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect } from 'react';
 import { apiFetch } from '@/infrastructure/api/api-fetch';
 import { describeError } from '@/shared/errors/error-messages';

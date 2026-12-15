@@ -73,6 +73,14 @@ export const bff = {
   cookie(name: string, value: string) {
     state.cookies.set(name, value);
   },
+  /** The request's cookie value, as the browser would send it back (after Set-Cookie). */
+  cookieValue(name: string): string | undefined {
+    return state.cookies.get(name);
+  },
+  /** Forgets the browser's cookies (a fresh browser), keeping replies and headers. */
+  clearCookies() {
+    state.cookies.clear();
+  },
   reset() {
     state.headers.clear();
     state.cookies.clear();

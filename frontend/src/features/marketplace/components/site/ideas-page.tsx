@@ -10,7 +10,7 @@ import {
   Send,
   ThumbsUp,
 } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'use-intl';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { z } from 'zod';
 import { cn } from '@/shared/lib/cn';

@@ -1,7 +1,7 @@
 'use client';
 
 import { Headset, Pencil, Trash2 } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMemo, useState } from 'react';
 import { useAllDigitalProducts } from '@/features/digital-products/hooks/use-digital-products';
 import { LeadDetail } from '@/features/marketplace-admin/components/lead-detail';

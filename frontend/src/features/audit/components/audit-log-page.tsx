@@ -11,7 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useCallback, useMemo, type ReactNode } from 'react';
 import { describeError } from '@/shared/errors/error-messages';
 import { useListParams } from '@/shared/hooks/use-list-params';

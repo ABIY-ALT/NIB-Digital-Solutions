@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Noto_Sans_Ethiopic } from 'next/font/google';
-import { NextIntlClientProvider } from 'next-intl';
 import { cookies, headers } from 'next/headers';
-import { getLocale } from 'next-intl/server';
 import { Suspense, type ReactNode } from 'react';
 import { isFeatureEnabled, isRtl } from '@/infrastructure/config/app-config.schema';
 import { appConfig } from '@/infrastructure/config/app.config';
+import { IntlClientProvider } from '@/infrastructure/i18n/intl-client-provider';
+import { getIntlConfig } from '@/infrastructure/i18n/request';
 import { DARK_BACKGROUND, themeToCss } from '@/infrastructure/config/theme';
 import { CSRF_RENDER_HEADER } from '@/infrastructure/security/csrf';
 import { parsePreferences, PREFERENCES_COOKIE } from '@/features/profile/preferences';
@@ -48,7 +48,8 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const locale = await getLocale();
+  const intl = await getIntlConfig();
+  const { locale } = intl;
   // Per-user display preferences override the product defaults.
   const jar = await cookies();
   const requestHeaders = await headers();
@@ -93,7 +94,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         ) : null}
       </head>
       <body>
-        <NextIntlClientProvider>
+        <IntlClientProvider {...intl}>
           <CsrfTokenProvider token={csrfToken}>
             <Providers
               featureFlags={appConfig.features}
@@ -122,7 +123,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               {children}
             </Providers>
           </CsrfTokenProvider>
-        </NextIntlClientProvider>
+        </IntlClientProvider>
       </body>
     </html>
   );

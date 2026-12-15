@@ -1,7 +1,7 @@
 'use client';
 
 import { Check, Languages } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { Button } from '@/shared/ui/button';
 import {
   DropdownMenu,

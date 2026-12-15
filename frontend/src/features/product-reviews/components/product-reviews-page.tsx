@@ -2,7 +2,7 @@
 
 import { Check, ExternalLink, Pencil, Plus, Star, Trash2, X } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMemo, useState } from 'react';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';
 import { PendingApprovalBadge } from '@/features/approvals/components/approval-status';

@@ -25,7 +25,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'use-intl';
 import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { useIdeas } from '../../hooks/use-ideas';

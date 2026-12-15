@@ -2,8 +2,7 @@
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { SessionProvider } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { ClientErrorReporter } from '@/features/observability/components/client-error-reporter';
 import { makeQueryClient } from '@/shared/data/query-client';
@@ -52,18 +51,16 @@ export function Providers({
     <FeatureFlagsProvider flags={featureFlags}>
       <UiSettingsProvider settings={ui}>
         <ThemeProvider {...theme}>
-          <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
-            <QueryClientProvider client={queryClient}>
-              <TooltipProvider>
-                {children}
-                <Toaster />
-                <ClientErrorReporter />
-              </TooltipProvider>
-              {process.env.NODE_ENV === 'development' ? (
-                <ReactQueryDevtools buttonPosition="bottom-right" />
-              ) : null}
-            </QueryClientProvider>
-          </SessionProvider>
+          <QueryClientProvider client={queryClient}>
+            <TooltipProvider>
+              {children}
+              <Toaster />
+              <ClientErrorReporter />
+            </TooltipProvider>
+            {process.env.NODE_ENV === 'development' ? (
+              <ReactQueryDevtools buttonPosition="bottom-right" />
+            ) : null}
+          </QueryClientProvider>
         </ThemeProvider>
       </UiSettingsProvider>
     </FeatureFlagsProvider>

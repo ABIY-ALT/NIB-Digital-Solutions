@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { BlankLayout } from '@/shared/layouts/layouts';
 import { Button } from '@/shared/ui/button';
 import { ErrorState } from '@/shared/ui/feedback';

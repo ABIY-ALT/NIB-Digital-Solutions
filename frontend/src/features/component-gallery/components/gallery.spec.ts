@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { NextIntlClientProvider } from 'next-intl';
+import { IntlProvider } from 'use-intl';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -14,7 +14,7 @@ import { SelectionPanel } from './selection-panel';
 
 const render = (node: ReactElement, settings: UiSettings = DEFAULT_UI_SETTINGS) =>
   renderToStaticMarkup(
-    createElement(NextIntlClientProvider, {
+    createElement(IntlProvider, {
       locale: 'en',
       messages: { ...shared, ...en },
       children: createElement(QueryClientProvider, {

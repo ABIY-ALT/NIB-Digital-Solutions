@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { CheckCircle2, MessageSquareQuote, PenLine, Send, Star } from 'lucide-react';
-import { useFormatter, useLocale, useNow, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useNow, useTranslations } from 'use-intl';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { z } from 'zod';
 import { cn } from '@/shared/lib/cn';

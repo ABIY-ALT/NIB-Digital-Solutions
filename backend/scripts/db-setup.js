@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import pg from 'pg';
+import postgres from 'postgres';
 
 const backendRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -23,6 +23,15 @@ if (envFile) {
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
   console.error('DATABASE_URL is not set.');
+  process.exit(1);
+}
+
+// The rule DATABASE_URL has in src/config/env.schema.ts, which this script does
+// not load. The PostgreSQL startup message ends each connection parameter
+// (user, database, ...) with a NUL byte (CVE-2026-142201), so a NUL, raw or
+// percent-encoded, is refused before any driver sees the URL.
+if (databaseUrl.includes('\0') || /%00/i.test(databaseUrl)) {
+  console.error('DATABASE_URL must not contain a NUL character (%00).');
   process.exit(1);
 }
 
@@ -40,36 +49,38 @@ async function ensureDatabase(url) {
   const name = decodeURIComponent(target.pathname.slice(1));
 
   // CREATE DATABASE cannot run inside the database being created, so connect
-  // to the "postgres" maintenance database every server ships with. The
-  // ?schema= parameter is Prisma's, not libpq's, so it is dropped here.
-  const admin = new URL(url);
-  admin.pathname = '/postgres';
-  admin.search = '';
-
-  const client = new pg.Client({
-    connectionString: admin.toString(),
-    connectionTimeoutMillis: 10_000,
+  // to the "postgres" maintenance database every server ships with. Only the
+  // address and credentials are taken from the URL: its query parameters
+  // (Prisma's ?schema=, ...) are not passed on to the server.
+  const sql = postgres({
+    host: [target.hostname.replace(/^\[(.*)\]$/, '$1') || 'localhost'],
+    port: [Number(target.port) || 5432],
+    user: decodeURIComponent(target.username) || undefined,
+    pass: decodeURIComponent(target.password) || undefined,
+    database: 'postgres',
+    max: 1,
+    connect_timeout: 10,
+    prepare: false,
+    fetch_types: false,
+    onnotice: () => undefined,
   });
-  await client.connect();
 
   try {
-    const { rowCount } = await client.query(
-      'SELECT 1 FROM pg_database WHERE datname = $1',
-      [name],
-    );
+    const existing = await sql`SELECT 1 FROM pg_database WHERE datname = ${name}`;
 
-    if (rowCount > 0) {
+    if (existing.length > 0) {
       console.log(`Database "${name}" already exists on ${target.host}.`);
       return;
     }
 
-    await client.query(`CREATE DATABASE ${pg.escapeIdentifier(name)}`);
+    // sql(name) quotes the name as an identifier.
+    await sql`CREATE DATABASE ${sql(name)}`;
     console.log(`Created database "${name}" on ${target.host}.`);
   } catch (error) {
     // 42P04 duplicate_database: another run created it after our check.
     if (error.code !== '42P04') throw error;
   } finally {
-    await client.end();
+    await sql.end({ timeout: 5 });
   }
 }
 

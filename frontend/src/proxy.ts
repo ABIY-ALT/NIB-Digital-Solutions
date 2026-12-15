@@ -72,8 +72,10 @@ const RATE_LIMITED_PREFIXES = [
   '/api/auth/login',
   '/api/auth/mfa',
   '/api/auth/password',
-  '/api/auth/callback',
+  '/api/auth/signin',
 ];
+/** Single sign-on returns: a GET from the provider, which redeems a code with it and the backend. */
+const RATE_LIMITED_GET_PREFIXES = ['/api/auth/callback/'];
 const CORRELATION_ID = /^[A-Za-z0-9._:-]{8,64}$/;
 const sessionMaxAge = appConfig.auth.sessionMaxAgeHours * 3600;
 
@@ -140,8 +142,11 @@ function unauthorized(correlationId: string, code = 'UNAUTHENTICATED', status = 
 /** Sign-in attempts (password, MFA, reset, SSO callback) are limited per client IP. */
 function authRateLimit(req: NextRequest, correlationId: string): NextResponse | null {
   const { pathname } = req.nextUrl;
-  if (req.method !== 'POST' || !RATE_LIMITED_PREFIXES.some((p) => pathname.startsWith(p)))
-    return null;
+  const limited =
+    req.method === 'POST'
+      ? RATE_LIMITED_PREFIXES.some((p) => pathname.startsWith(p))
+      : req.method === 'GET' && RATE_LIMITED_GET_PREFIXES.some((p) => pathname.startsWith(p));
+  if (!limited) return null;
   const limit = rateLimit(`auth:${clientIp(req)}`, 20, 60);
   if (limit.allowed) return null;
   logger.warn({ correlationId, ip: clientIp(req), path: pathname }, 'Auth rate limit exceeded');

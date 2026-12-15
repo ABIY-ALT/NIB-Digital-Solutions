@@ -12,7 +12,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useMemo, useState, type DragEvent } from 'react';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';
 import { PendingApprovalBadge } from '@/features/approvals/components/approval-status';

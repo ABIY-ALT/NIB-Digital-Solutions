@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { cn } from '@/shared/lib/cn';
 import { Skeleton } from '@/shared/ui/feedback';
 import { WidgetSkeleton, type WidgetSkeletonSpec } from '@/shared/ui/widgets';

@@ -7,7 +7,7 @@ import { describeError } from '@/shared/errors/error-messages';
 import type { ImportSummary } from '@/shared/data/resource';
 import { cn } from '@/shared/lib/cn';
 import { downloadCsv, parseCsv, toCsv } from '@/shared/lib/csv';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Button } from './button';
 import { Switch } from './choice';
 import { Alert } from './feedback';

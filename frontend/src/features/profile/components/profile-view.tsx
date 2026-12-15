@@ -17,7 +17,7 @@ import {
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useState, type ReactNode } from 'react';
 import { describeError } from '@/shared/errors/error-messages';
 import { usePageBreadcrumbs } from '@/shared/layouts/page-breadcrumbs';

@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { useDelayedLoading } from '@/shared/hooks/use-delayed-loading';
 import { cn } from '@/shared/lib/cn';

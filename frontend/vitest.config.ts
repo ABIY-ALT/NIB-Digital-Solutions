@@ -14,9 +14,6 @@ export default defineConfig({
     // Component tests walk through whole pages in jsdom; with every file running
     // in parallel they need more than the default 5 s.
     testTimeout: 30_000,
-    // next-auth imports "next/server" without an extension, which Node's ESM
-    // resolver refuses; bundling it lets Vite resolve it (BFF route tests).
-    server: { deps: { inline: ['next-auth'] } },
     // GitLab shows JUnit results on the merge request (CI is set by GitLab).
     reporters: process.env.CI ? ['default', 'junit'] : ['default'],
     outputFile: { junit: 'coverage/junit.xml' },

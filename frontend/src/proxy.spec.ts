@@ -94,6 +94,17 @@ describe('proxy', () => {
     expect((await proxy(request('/api/auth/login'))).status).not.toBe(429);
   });
 
+  it('rate-limits single sign-on starts and returns, but not session checks', async () => {
+    session.rateAllowed = false;
+    const start = await proxy(request('/api/auth/signin/oidc', { method: 'POST' }));
+    expect(start.status).toBe(429);
+    const callback = await proxy(request('/api/auth/callback/oidc?code=c&state=s'));
+    expect(callback.status).toBe(429);
+
+    expect((await proxy(request('/api/auth/session'))).status).not.toBe(429);
+    expect((await proxy(request('/api/auth/session', { method: 'POST' }))).status).not.toBe(429);
+  });
+
   it('lets sign-in attempts through while under the limit, and keeps a valid correlation id', async () => {
     const res = await proxy(
       request('/api/auth/login', {

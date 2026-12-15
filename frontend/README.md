@@ -24,7 +24,7 @@ src/
 │   └── i18n/               en.json, am.json
 │   (auth/api also hosts the BFF kernel: apiRoute, session, resourceRoutes, Prefetch)
 ├── infrastructure/         config (app.config.ts, env, theme, navigation, feature flags), api (backend
-│                           client, browser → BFF fetch), security, logging (pino), i18n (next-intl)
+│                           client, browser → BFF fetch), security, logging (pino), i18n (use-intl)
 └── shared/                 data/ (resource, hooks factory, query client), ui/ (component library),
                             layouts/, feature-flags/, stores/ (Zustand), hooks/, errors/, lib/, types/, i18n/
 ```

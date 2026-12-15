@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import type { ReactNode } from 'react';
 import { requireUser } from '@/features/auth/api/session';
 import { PermissionsProvider } from '@/features/auth/components/permissions-provider';

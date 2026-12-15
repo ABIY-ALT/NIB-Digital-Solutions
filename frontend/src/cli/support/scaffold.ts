@@ -50,7 +50,7 @@ export function componentFile({ names, icon }: PageSpec): string {
   return `'use client';
 
 import { ${icon} } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { EmptyState } from '@/shared/ui/feedback';
 import { PageHeader } from '@/shared/ui/page-header';
 

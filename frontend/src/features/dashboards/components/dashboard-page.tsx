@@ -2,7 +2,7 @@
 
 import { ChevronDown, LayoutGrid, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useState, type ComponentType, type ReactNode } from 'react';
 import { describeError } from '@/shared/errors/error-messages';
 import { cn } from '@/shared/lib/cn';

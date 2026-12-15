@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useId, useState } from 'react';
 import { Checkbox, RadioGroup, RadioGroupItem, Switch } from '@/shared/ui/choice';
 import { Label } from '@/shared/ui/input';

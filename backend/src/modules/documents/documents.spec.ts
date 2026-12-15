@@ -6,8 +6,8 @@ import { ForbiddenError, NotFoundError } from '#core/domain/errors/app-error.js'
 import { InMemoryDocumentSourceRegistry } from '#core/infrastructure/documents/document-source-registry.js';
 import {
   formatCell,
-  PdfkitDocumentRenderer,
-} from '#core/infrastructure/documents/pdfkit-document.renderer.js';
+  PdfDocumentRenderer,
+} from '#core/infrastructure/documents/pdf-document.renderer.js';
 import {
   BrandedMailer,
   renderMailHtml,
@@ -77,9 +77,9 @@ const invoice: DocumentModel = {
   ],
 };
 
-describe('PdfkitDocumentRenderer', () => {
+describe('PdfDocumentRenderer', () => {
   it('renders a multi-page PDF with a safe file name', async () => {
-    const file = await new PdfkitDocumentRenderer(settings()).render(invoice);
+    const file = await new PdfDocumentRenderer(settings()).render(invoice);
     expect(file.contentType).toBe('application/pdf');
     expect(file.filename).toBe('Receipt-RCPT-2026-0042.pdf');
     expect(file.content.subarray(0, 5).toString()).toBe('%PDF-');
@@ -89,7 +89,7 @@ describe('PdfkitDocumentRenderer', () => {
   });
 
   it('survives an unreadable logo and an empty table', async () => {
-    const renderer = new PdfkitDocumentRenderer(
+    const renderer = new PdfDocumentRenderer(
       settings({ 'company.logo': 'data:image/png;base64,AAAA' }),
     );
     const file = await renderer.render({
@@ -178,7 +178,7 @@ describe('DocumentsService', () => {
   const mailer = { send: (d: MailDraft) => (sent.push(d), Promise.resolve()) };
   const service = new DocumentsService(
     registry,
-    new PdfkitDocumentRenderer(settings()),
+    new PdfDocumentRenderer(settings()),
     mailer,
     authz,
   );

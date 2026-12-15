@@ -1,7 +1,7 @@
 'use client';
 
 import { LogOut, Monitor, ShieldCheck, Smartphone } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useState } from 'react';
 import { describeError } from '@/shared/errors/error-messages';
 import { formatDateTime } from '@/shared/lib/format';

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { getPendingMfa } from '@/features/auth/api/mfa-challenge';
 import { MfaForm } from '@/features/auth/components/mfa-form';
 

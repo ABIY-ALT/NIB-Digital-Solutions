@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { describeError } from '@/shared/errors/error-messages';
 import { Badge } from '@/shared/ui/badge';
 import { DetailPanel, SubTable, type SubTableColumn } from '@/shared/ui/data-table-detail';

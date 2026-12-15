@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { Check, Languages, Palette, PanelRight, Rows3, Type } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { apiFetch } from '@/infrastructure/api/api-fetch';
 import { cn } from '@/shared/lib/cn';

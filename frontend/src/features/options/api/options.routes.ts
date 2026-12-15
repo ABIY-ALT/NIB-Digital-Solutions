@@ -1,4 +1,4 @@
-import { getLocale } from 'next-intl/server';
+import { getLocale } from '@/infrastructure/i18n/server';
 import { apiRoute } from '@/features/auth/api/api-route';
 import { ApiClientError } from '@/shared/errors/api-client-error';
 import type { ApiData } from '@/shared/api';

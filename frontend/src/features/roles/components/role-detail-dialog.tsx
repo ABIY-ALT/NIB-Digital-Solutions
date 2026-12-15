@@ -1,7 +1,7 @@
 'use client';
 
 import { Copy, Pencil, ShieldCheck, Trash2 } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { DocumentActions } from '@/features/documents/components/document-actions';
 import { formatDateTime } from '@/shared/lib/format';

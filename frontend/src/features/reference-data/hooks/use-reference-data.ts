@@ -1,7 +1,7 @@
 'use client';
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useLocale } from 'next-intl';
+import { useLocale } from 'use-intl';
 import { apiFetch } from '@/infrastructure/api/api-fetch';
 import { changeReasonHeaders, type ApprovalTicket } from '@/shared/data/approval';
 import { recordOptionKeys } from '@/shared/data/record-options';

@@ -2,7 +2,7 @@
 
 import { Bell, Keyboard, Search, X } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePermissions } from '@/features/auth/components/permissions-provider';
 import { describeError } from '@/shared/errors/error-messages';

@@ -1,4 +1,4 @@
-import { NextIntlClientProvider } from 'next-intl';
+import { IntlProvider } from 'use-intl';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -43,7 +43,7 @@ function Harness({
 
 const render = (node: ReactElement) =>
   renderToStaticMarkup(
-    createElement(NextIntlClientProvider, { locale: 'en', messages: shared, children: node }),
+    createElement(IntlProvider, { locale: 'en', messages: shared, children: node }),
   );
 
 const rows = [

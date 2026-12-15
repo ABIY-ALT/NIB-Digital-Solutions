@@ -3,7 +3,7 @@
 import { ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useState } from 'react';
 import { isApiClientError } from '@/shared/errors/api-client-error';
 import { Button } from '@/shared/ui/button';

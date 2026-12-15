@@ -281,12 +281,12 @@ Turn it off with `PASSWORD_RESET_ENABLED=false` and by removing `app.links.forgo
 
 ### Documents (PDF) and "send this record"
 
-A module makes its records printable by registering a `DocumentSource` (see `modules/roles/application/role-document.source.ts`): it returns a `DocumentModel` (title, reference, summary fields, sections of fields, tables with totals, or text). The renderer (pdfkit, no browser) adds the company header and logo, formats money and dates per the settings, repeats table headers across pages and prints the footer with page numbers.
+A module makes its records printable by registering a `DocumentSource` (see `modules/roles/application/role-document.source.ts`): it returns a `DocumentModel` (title, reference, summary fields, sections of fields, tables with totals, or text). The renderer (a small built-in PDF writer with the standard PDF fonts: no browser, no PDF library) adds the company header and logo, formats money and dates per the settings, repeats table headers across pages and prints the footer with page numbers.
 
 - `GET /documents/{source}/{id}/pdf` returns the PDF. The caller needs one of the source's permissions.
 - `POST /documents/{source}/{id}/send` e-mails it as an attachment. This also needs `documents:send`, and the audit entry records the recipient.
 
-On the frontend, `<DocumentActions source="roles" id={role.id} name={role.name} />` adds "Download PDF" and "Send by e-mail" (shown in the role detail view). The built-in font covers Latin text only; register a font with Ethiopic glyphs in the renderer to print Amharic.
+On the frontend, `<DocumentActions source="roles" id={role.id} name={role.name} />` adds "Download PDF" and "Send by e-mail" (shown in the role detail view). The standard PDF fonts cover Western European (Latin) text only; printing Amharic would need font embedding added to the PDF writer (`core/infrastructure/documents/pdf`).
 
 ### Line items (master–detail forms)
 
@@ -336,11 +336,17 @@ The GitLab pipeline (`.gitlab-ci.yml`) is NibTera's DevSecOps pipeline. It build
 
 ## Version notes (principle 11)
 
-All packages use the latest stable release, with three documented exceptions:
+All packages use the latest stable release, with two documented exceptions:
 
 - **Prisma 7.10 (not 8.0).** npm's `latest` tag points to `8.0.0-rc`, which is a release candidate.
 - **TypeScript 6.0 (not 7.0).** The NestJS 12 CLI requires TypeScript 6. TypeScript 7 is the new native compiler, and its programmatic API is not yet supported by the tooling.
-- **Auth.js v5 (`next-auth@5.0.0-beta.32`).** npm publishes the App Router line only under the beta tag. The `latest` tag is still the legacy NextAuth v4.
+
+Some well-known packages were replaced after the bank's vulnerability assessment, so their findings no longer apply (see `docs/security`):
+
+- **Sign-in without next-auth.** The session cookie (an encrypted JWT, in the same format as before, so existing sessions stay valid) uses `jose`. Single sign-on (OpenID Connect: PKCE, state, nonce) uses `oauth4webapi`. Auth.js itself was built on these two, and neither has dependencies. The code is in `frontend/src/features/auth/api` (`authentication.ts`, `oidc.ts`) and `frontend/src/infrastructure/security/encrypted-token.ts`.
+- **Translations with `use-intl`, not next-intl.** It is the core of next-intl, without the build plugin and its file watcher. Server code reads translations through `frontend/src/infrastructure/i18n/server.ts`.
+- **PostgreSQL through `postgres` (postgres.js), not `pg`.** A small Prisma driver adapter (`backend/src/core/infrastructure/prisma/postgres`) with its own connection pool. It refuses text containing NUL characters.
+- **PDFs without pdfkit.** A small built-in PDF writer (`backend/src/core/infrastructure/documents/pdf`).
 
 ## Structural decisions
 

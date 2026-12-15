@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { AboutPage } from '@/features/marketplace/components/site/info-pages';
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { useWatch, useFormContext, type FieldPath, type FieldValues } from 'react-hook-form';
 import type { PasswordRulesConfig } from '@/shared/lib/password-rules';

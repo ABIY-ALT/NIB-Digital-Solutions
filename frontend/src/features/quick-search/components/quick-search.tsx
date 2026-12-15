@@ -16,7 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { usePermissions } from '@/features/auth/components/permissions-provider';
 import { useLogout } from '@/features/auth/hooks/use-auth';

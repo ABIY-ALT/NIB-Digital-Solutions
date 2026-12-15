@@ -2,7 +2,7 @@
 
 import { ArrowRight, LayoutGrid } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { NavIcon } from '@/shared/layouts/navigation';
 import { EmptyState } from '@/shared/ui/feedback';
 import { PageHeader } from '@/shared/ui/page-header';

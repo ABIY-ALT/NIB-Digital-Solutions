@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getLocale } from 'next-intl/server';
+import { getLocale } from '@/infrastructure/i18n/server';
 import { z } from 'zod';
 import { apiRoute, parseWith, publicApiRoute, readJson } from '@/features/auth/api/api-route';
 import { ApiClientError } from '@/shared/errors/api-client-error';

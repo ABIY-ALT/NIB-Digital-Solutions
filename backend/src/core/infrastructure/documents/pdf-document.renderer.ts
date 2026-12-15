@@ -1,5 +1,4 @@
 import { Inject, Injectable } from '@nestjs/common';
-import PDFDocument from 'pdfkit';
 import { formatDate, formatMoney, formatNumber } from '#core/application/formatting.js';
 import type {
   DocumentCell,
@@ -19,6 +18,7 @@ import {
   type SettingValue,
 } from '#core/application/ports/settings.port.js';
 import { trimWhere } from '#core/domain/strings.js';
+import { PdfDocument } from './pdf/pdf-document.js';
 
 const MARGIN = 48;
 const INK = '#201f1e';
@@ -27,7 +27,7 @@ const RULE = '#d2d0ce';
 const BAND = '#f3f2f1';
 const FOOTER_HEIGHT = 44;
 
-type Pdf = InstanceType<typeof PDFDocument>;
+type Pdf = PdfDocument;
 
 interface Look {
   formats: FormatSettings;
@@ -44,7 +44,7 @@ const safeFilename = (name: string): string => {
   return trimWhere(dashed, (c) => c === '-').slice(0, 80) || 'document';
 };
 
-/** PNG / JPEG data URL → bytes (pdfkit embeds both). */
+/** PNG / JPEG data URL → bytes (the PDF writer embeds both). */
 function imageBytes(value: SettingValue | undefined): Buffer | null {
   if (typeof value !== 'string') return null;
   const match = /^data:image\/(png|jpeg);base64,(.+)$/.exec(value);
@@ -52,31 +52,26 @@ function imageBytes(value: SettingValue | undefined): Buffer | null {
 }
 
 /**
- * Renders a DocumentModel as a PDF with pdfkit (no browser, no native
- * dependencies). Layout: company header with logo, title and reference, a
- * summary block, then the sections; every page ends with the document footer
- * and "Page n of m". Money, numbers and dates follow the "format.*" settings.
+ * Renders a DocumentModel as a PDF with the in-house PDF writer (pdf/; no
+ * browser, no native or third-party PDF dependency). Layout: company header
+ * with logo, title and reference, a summary block, then the sections; every
+ * page ends with the document footer and "Page n of m". Money, numbers and
+ * dates follow the "format.*" settings.
  *
- * The built-in Helvetica covers Latin text only. To print Amharic, register a
- * font that has Ethiopic glyphs (doc.registerFont) and use it in `font()`.
+ * The PDF standard font Helvetica covers Latin text (WinAnsiEncoding) only;
+ * other characters print as their unaccented letter or "?". Printing Amharic
+ * would need an embedded font with Ethiopic glyphs.
  */
 @Injectable()
-export class PdfkitDocumentRenderer implements DocumentRenderer {
+export class PdfDocumentRenderer implements DocumentRenderer {
   constructor(@Inject(SETTINGS) private readonly settings: Settings) {}
 
   async render(model: DocumentModel): Promise<RenderedDocument> {
     const look = await this.look(model);
-    const doc = new PDFDocument({
+    const doc = new PdfDocument({
       size: look.pageSize,
       margins: { top: MARGIN, left: MARGIN, right: MARGIN, bottom: MARGIN + FOOTER_HEIGHT },
-      bufferPages: true,
       info: { Title: model.title, Author: look.company.name, Creator: look.company.name },
-    });
-    const chunks: Buffer[] = [];
-    doc.on('data', (chunk: Buffer) => chunks.push(chunk));
-    const finished = new Promise<void>((resolve, reject) => {
-      doc.on('end', resolve);
-      doc.on('error', reject);
     });
 
     header(doc, model, look);
@@ -84,12 +79,10 @@ export class PdfkitDocumentRenderer implements DocumentRenderer {
     for (const section of model.sections) renderSection(doc, section, look);
     footers(doc, look);
 
-    doc.end();
-    await finished;
     return {
       filename: `${safeFilename(model.filename)}.pdf`,
       contentType: 'application/pdf',
-      content: Buffer.concat(chunks),
+      content: doc.end(),
     };
   }
 

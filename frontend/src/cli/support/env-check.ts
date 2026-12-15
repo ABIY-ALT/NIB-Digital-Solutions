@@ -20,8 +20,8 @@ export interface LoadedEnvironment {
   sources: string[];
 }
 
-/** Read by Next.js / Auth.js rather than by the AppCore schema. */
-const FRAMEWORK_VARIABLES = ['AUTH_URL', 'AUTH_TRUST_HOST', 'NEXTAUTH_URL', 'PORT', 'HOSTNAME'];
+/** Read by Next.js and the sign-in code (oidc.ts) rather than by the AppCore schema. */
+const FRAMEWORK_VARIABLES = ['AUTH_URL', 'AUTH_TRUST_HOST', 'PORT', 'HOSTNAME'];
 
 export function readEnvFile(path: string): Record<string, string> {
   return parseEnv(readFileSync(path, 'utf8')) as Record<string, string>;

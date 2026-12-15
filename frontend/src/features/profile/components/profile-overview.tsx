@@ -17,7 +17,7 @@ import {
   UserCog,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { formatDate, formatNumber, formatRelative, humanizeCode } from '@/shared/lib/format';
 import type { UserProfile } from '@/shared/types';
 import { Badge } from '@/shared/ui/badge';

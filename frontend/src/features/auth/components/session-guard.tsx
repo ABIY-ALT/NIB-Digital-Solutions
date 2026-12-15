@@ -1,12 +1,11 @@
 'use client';
 
-import { useSession } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SESSION_EXPIRED_EVENT } from '@/infrastructure/api/api-fetch';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent } from '@/shared/ui/overlay';
-import { useLogout } from '../hooks/use-auth';
+import { useLogout, useSessionKeepAlive } from '../hooks/use-auth';
 
 const ACTIVITY_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'mousemove'] as const;
 const KEEPALIVE_INTERVAL_MS = 60_000;
@@ -15,7 +14,7 @@ const KEEPALIVE_INTERVAL_MS = 60_000;
  * Idle timeout with a warning, plus reaction to server-side session expiry.
  *
  *  • Tracks user activity (shared across tabs via BroadcastChannel).
- *  • While active, pings the session (Auth.js API route) at most once a minute
+ *  • While active, pings the session (POST /api/auth/session) at most once a minute
  *    so the server-side idle clock enforced by proxy.ts keeps running.
  *  • Shows a countdown dialog `warningSeconds` before signing out.
  *  • Listens for SESSION_EXPIRED events from API calls and signs out.
@@ -28,7 +27,7 @@ export function SessionGuard({
   warningSeconds: number;
 }>) {
   const t = useTranslations('auth.idle');
-  const { update } = useSession();
+  const keepAlive = useSessionKeepAlive();
   const { mutate: doLogout, isPending: loggingOut } = useLogout();
   const lastActivity = useRef(Date.now());
   const lastPing = useRef(Date.now());
@@ -52,10 +51,10 @@ export function SessionGuard({
       if (broadcast) channel.current?.postMessage('activity');
       if (Date.now() - lastPing.current > KEEPALIVE_INTERVAL_MS) {
         lastPing.current = Date.now();
-        void update({ activity: true });
+        void keepAlive();
       }
     },
-    [update],
+    [keepAlive],
   );
 
   useEffect(() => {

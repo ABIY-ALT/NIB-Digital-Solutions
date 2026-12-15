@@ -2,7 +2,7 @@
 
 import { CircleAlert, CircleCheck, CircleSlash, CircleX, Clock3, Hourglass } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Badge, type BadgeTone } from '@/shared/ui/badge';
 import type { ApprovalStatus } from '../types';
 

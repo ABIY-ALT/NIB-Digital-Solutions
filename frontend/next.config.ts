@@ -1,8 +1,5 @@
 import type { NextConfig } from 'next';
-import createNextIntlPlugin from 'next-intl/plugin';
 import { staticSecurityHeaders } from './src/infrastructure/security/security-headers';
-
-const withNextIntl = createNextIntlPlugin('./src/infrastructure/i18n/request.ts');
 
 const nextConfig: NextConfig = {
   // Emit .next/standalone — a self-contained server bundle with only the
@@ -83,4 +80,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;

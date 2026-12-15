@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import type { FieldValues } from 'react-hook-form';
 import type { FieldBaseProps } from '@/shared/ui/form-fields';
 import { RecordPicker, RecordPickerField } from '@/shared/ui/record-picker';

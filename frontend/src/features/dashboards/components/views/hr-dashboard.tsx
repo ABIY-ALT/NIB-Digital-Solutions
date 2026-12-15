@@ -1,7 +1,7 @@
 'use client';
 
 import { Briefcase, Cake, LogOut, Palmtree, PartyPopper, UserPlus, Users } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { Badge } from '@/shared/ui/badge';
 import { BarChart, DonutChart, FunnelChart, RadarChart } from '@/shared/ui/charts';

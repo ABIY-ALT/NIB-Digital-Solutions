@@ -3,7 +3,7 @@
 import { KeyRound, ShieldAlert, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useState } from 'react';
 import { usePasswordPolicy } from '@/features/auth/hooks/use-auth';
 import { Button } from '@/shared/ui/button';

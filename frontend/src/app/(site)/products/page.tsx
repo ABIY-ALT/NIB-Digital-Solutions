@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { Suspense } from 'react';
 import { getCatalog } from '@/features/marketplace/api/catalog.server';
 import { CatalogPage } from '@/features/marketplace/components/site/catalog-page';

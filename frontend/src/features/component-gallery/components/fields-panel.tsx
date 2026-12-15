@@ -1,7 +1,7 @@
 'use client';
 
 import { Search } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useId, useState, type ReactNode } from 'react';
 import { Select } from '@/shared/ui/choice';
 import { Input, Label, Textarea, type FieldAppearance } from '@/shared/ui/input';

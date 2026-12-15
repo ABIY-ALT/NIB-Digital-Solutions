@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaPostgres } from '#core/infrastructure/prisma/postgres/postgres-adapter.js';
 import { afterAll, describe, expect, it } from 'vitest';
 import { PostgresKeyValueStore } from '#core/infrastructure/kv/postgres-key-value.store.js';
 import { PrismaClient } from '#generated/prisma/client.js';
@@ -12,7 +12,7 @@ import { describeKeyValueStore } from './support/kv-store-contract.js';
  * database has (the sweep, an unreachable server).
  */
 const connect = (url: string): PrismaClient =>
-  new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
+  new PrismaClient({ adapter: new PrismaPostgres({ url }) });
 
 const prisma = connect(process.env.DATABASE_URL ?? '');
 

@@ -10,7 +10,7 @@ import {
   Phone,
   UserRound,
 } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';
 import { useCurrentUser, usePermissions } from '@/features/auth/components/permissions-provider';

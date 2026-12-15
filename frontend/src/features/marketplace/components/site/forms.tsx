@@ -13,7 +13,7 @@ import {
   Video,
   Wand2,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useMemo, useState, type FormEvent } from 'react';
 import { z } from 'zod';
 import { cn } from '@/shared/lib/cn';

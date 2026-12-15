@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Badge, type BadgeTone } from '@/shared/ui/badge';
 import type { QuestionStatus } from '../types';
 

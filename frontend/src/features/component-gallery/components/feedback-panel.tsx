@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Badge, Tag, type BadgeTone } from '@/shared/ui/badge';
 import { Alert } from '@/shared/ui/feedback';
 import { Avatar, type AvatarVariant } from '@/shared/ui/menu';

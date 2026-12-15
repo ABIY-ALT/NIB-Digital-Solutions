@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckCircle2, Circle, CircleX, Eye, Lock, Search, ShieldEllipsis } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useMemo, useState, type ReactNode } from 'react';
 import { usePermissions } from '@/features/auth/components/permissions-provider';
 import { cn } from '@/shared/lib/cn';

@@ -1,7 +1,7 @@
 'use client';
 
 import { Lock, Mail, MonitorSmartphone } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useState } from 'react';
 import { describeError } from '@/shared/errors/error-messages';
 import { Button } from '@/shared/ui/button';

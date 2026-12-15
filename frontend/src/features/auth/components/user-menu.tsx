@@ -13,8 +13,7 @@ import {
   SlidersHorizontal,
   UserRound,
 } from 'lucide-react';
-import { useSession } from 'next-auth/react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useNotificationSummary } from '@/features/notifications/hooks/use-notifications';
 import { useChangeLocale } from '@/shared/i18n/use-change-locale';
 import { formatDate, formatDateTime, humanizeCode } from '@/shared/lib/format';
@@ -26,7 +25,7 @@ import {
   type AccountMenuSection,
 } from '@/shared/ui/account-menu';
 import { Badge } from '@/shared/ui/badge';
-import { useLogout } from '../hooks/use-auth';
+import { useLogout, useSessionInfo } from '../hooks/use-auth';
 import { useCurrentUser } from './permissions-provider';
 
 export interface LocaleOption {
@@ -54,7 +53,7 @@ export function useAccountMenu(
   const theme = useTheme();
   const logout = useLogout();
   const changeLocale = useChangeLocale();
-  const { data: session } = useSession();
+  const { data: session } = useSessionInfo();
   const unread = useNotificationSummary().data?.unread ?? 0;
   if (!user) return null;
 

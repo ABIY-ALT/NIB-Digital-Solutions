@@ -1,7 +1,7 @@
 'use client';
 
 import { ImagePlus, RotateCcw, Trash2 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useMemo, useRef } from 'react';
 import { useForm, useWatch, type FieldPath } from 'react-hook-form';
 import { Can } from '@/features/auth/components/can';

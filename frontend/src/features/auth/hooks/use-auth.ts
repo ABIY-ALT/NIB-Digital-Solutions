@@ -1,8 +1,50 @@
 'use client';
 
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
 import { apiFetch } from '@/infrastructure/api/api-fetch';
-import type { PasswordPolicy, SignInOutcome } from '../types';
+import type { PasswordPolicy, SessionInfo, SignInOutcome } from '../types';
+
+const SESSION_KEY = ['auth', 'session'] as const;
+
+/** The session as the browser may see it (user, expiry; no tokens), read once per page. */
+export function useSessionInfo() {
+  return useQuery({
+    queryKey: SESSION_KEY,
+    queryFn: async ({ signal }) =>
+      (await apiFetch<SessionInfo | null>('/api/auth/session', { signal })).data,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    retry: false,
+  });
+}
+
+/**
+ * The idle-timeout keep-alive: tells the server the user is active, which
+ * restarts the session's idle clock. Failures are ignored (the next ping, or
+ * the proxy, settles it).
+ */
+export function useSessionKeepAlive(): () => Promise<void> {
+  const queryClient = useQueryClient();
+  return useCallback(async () => {
+    try {
+      const { data } = await apiFetch<SessionInfo | null>('/api/auth/session', { method: 'POST' });
+      queryClient.setQueryData(SESSION_KEY, data);
+    } catch {
+      // ignored: see above
+    }
+  }, [queryClient]);
+}
+
+/** Single sign-on: the server prepares the round trip, the browser goes to the provider. */
+export function useStartSingleSignOn() {
+  return useMutation({
+    mutationFn: async (input: { callbackUrl?: string }) =>
+      (await apiFetch<{ url: string }>('/api/auth/signin/oidc', { method: 'POST', body: input }))
+        .data,
+    onSuccess: ({ url }) => window.location.assign(url),
+  });
+}
 
 /**
  * Auth hooks: components call these; they call the Next.js API routes

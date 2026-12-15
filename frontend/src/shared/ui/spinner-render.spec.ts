@@ -1,4 +1,4 @@
-import { NextIntlClientProvider } from 'next-intl';
+import { IntlProvider } from 'use-intl';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -6,7 +6,7 @@ import { LoadingOverlay, PageLoader, ProgressBar, Spinner } from './spinner';
 
 const render = (node: ReactElement) =>
   renderToStaticMarkup(
-    createElement(NextIntlClientProvider, {
+    createElement(IntlProvider, {
       locale: 'en',
       messages: { common: { loading: 'Loading…' } },
       children: node,

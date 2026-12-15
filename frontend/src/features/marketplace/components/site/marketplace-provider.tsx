@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, CalendarCheck, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { track } from '../../client';
 import { taxonomyIndex } from '../../taxonomy';

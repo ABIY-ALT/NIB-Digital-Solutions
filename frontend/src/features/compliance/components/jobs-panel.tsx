@@ -1,7 +1,7 @@
 'use client';
 
 import { Play } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { usePermissions } from '@/features/auth/components/permissions-provider';
 import { describeError } from '@/shared/errors/error-messages';
 import { Badge } from '@/shared/ui/badge';

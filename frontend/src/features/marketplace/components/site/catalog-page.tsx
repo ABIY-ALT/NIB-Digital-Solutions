@@ -2,7 +2,7 @@
 
 import { PackageSearch, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { filterProducts } from '../../lib/search';

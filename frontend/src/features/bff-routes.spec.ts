@@ -10,15 +10,9 @@ vi.mock('@/infrastructure/config/env', async () => (await import('@/testing/bff'
 vi.mock('@/infrastructure/api/backend', async () =>
   (await import('@/testing/bff')).backendModule(),
 );
-vi.mock('next-intl/server', () => ({
-  getRequestConfig: (factory: unknown) => factory,
+vi.mock('@/infrastructure/i18n/server', () => ({
   getLocale: () => Promise.resolve('en'),
   getTranslations: () => Promise.resolve((key: string) => key),
-}));
-vi.mock('@/features/auth/api/auth.config', () => ({
-  signIn: vi.fn(() => Promise.resolve(undefined)),
-  signOut: vi.fn(() => Promise.resolve(undefined)),
-  auth: vi.fn(() => Promise.resolve(null)),
 }));
 
 /**

@@ -1,7 +1,7 @@
 'use client';
 
 import { Plus } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Button, type ButtonAppearance, type ButtonProps } from '@/shared/ui/button';
 import { useUiSettings } from '@/shared/ui/ui-settings';
 import { optionsOf, Section, Specimen, SpecimenGrid } from './specimen';

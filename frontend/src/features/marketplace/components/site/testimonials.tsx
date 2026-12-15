@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Pause, Play, Quote, Star } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { type CSSProperties, useMemo, useState } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { TESTIMONIALS, type Testimonial, visibleTestimonials } from '../../testimonials';

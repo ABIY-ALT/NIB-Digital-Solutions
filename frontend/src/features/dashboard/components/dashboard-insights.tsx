@@ -16,7 +16,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Badge } from '@/shared/ui/badge';
 import { Skeleton } from '@/shared/ui/feedback';

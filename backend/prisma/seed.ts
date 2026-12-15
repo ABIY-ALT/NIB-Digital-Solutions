@@ -7,7 +7,7 @@
  * NEVER run against production.
  */
 import 'dotenv/config';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaPostgres } from '../src/core/infrastructure/prisma/postgres/postgres-adapter.js';
 import argon2 from 'argon2';
 import { PrismaClient, type Prisma, type UserStatus } from '../src/generated/prisma/client.js';
 import { FieldEncryption } from '../src/core/infrastructure/crypto/field-encryption.js';
@@ -24,7 +24,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
+  adapter: new PrismaPostgres({ url: process.env.DATABASE_URL! }),
 });
 const SEED_ACTOR = 'system:seed';
 

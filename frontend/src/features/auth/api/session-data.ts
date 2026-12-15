@@ -1,7 +1,7 @@
 import type { BackendTokens, SessionUser, UserProfile } from '@/shared/types';
 
 /**
- * What the BFF keeps inside the encrypted Auth.js session cookie (JWE).
+ * What the BFF keeps inside the encrypted session cookie (JWE, session-cookie.ts).
  * The browser cannot read it (httpOnly + encrypted); tokens never leave the server.
  */
 export interface AppCoreSessionData {

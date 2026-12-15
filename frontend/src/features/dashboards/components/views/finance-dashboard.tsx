@@ -1,7 +1,7 @@
 'use client';
 
 import { Banknote, PiggyBank, Receipt, Wallet } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { Badge, type BadgeTone } from '@/shared/ui/badge';
 import { DonutChart, SemiGauge, StackedBar, TrendChart, WaterfallChart } from '@/shared/ui/charts';
 import { Avatar } from '@/shared/ui/menu';

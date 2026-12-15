@@ -1,7 +1,7 @@
 'use client';
 
 import { Activity, Lock, ShieldCheck, UserCheck, Users, UserX } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import type { AuditLogEntry } from '@/features/audit/types';
 import { useCurrentUser } from '@/features/auth/components/permissions-provider';

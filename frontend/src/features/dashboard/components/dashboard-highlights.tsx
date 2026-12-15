@@ -11,7 +11,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { useApprovalSummary } from '@/features/approvals/hooks/use-approvals';
 import { usePermissions } from '@/features/auth/components/permissions-provider';

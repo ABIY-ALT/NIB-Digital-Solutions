@@ -10,7 +10,7 @@ import {
   TextCursorInput,
 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { usePageBreadcrumbs } from '@/shared/layouts/page-breadcrumbs';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/menu';
 import { PageHeader } from '@/shared/ui/page-header';

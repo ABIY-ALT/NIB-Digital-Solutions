@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { createTranslator } from 'next-intl';
+import { createTranslator } from 'use-intl';
 import { cloneElement, type ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HorizontalLayout } from '@/shared/layouts/layouts';
@@ -21,26 +21,28 @@ vi.mock('next/headers', () => ({
   cookies: () => Promise.resolve({ get: () => undefined }),
   headers: () => Promise.resolve(new Headers()),
 }));
-const shell = vi.hoisted(() => ({ user: null as unknown, update: vi.fn() }));
+const shell = vi.hoisted(() => ({ user: null as unknown }));
 vi.mock('@/features/auth/api/session', () => ({ requireUser: () => Promise.resolve(shell.user) }));
-vi.mock('next-intl/server', async () => {
+vi.mock('@/infrastructure/i18n/server', async () => {
   const { messages: catalogue } = await import('@/testing/render');
   return {
     getTranslations: () => Promise.resolve(createTranslator({ locale: 'en', messages: catalogue })),
   };
 });
-vi.mock('next-auth/react', () => ({
-  useSession: () => ({
-    data: { expires: '2099-01-01T00:00:00Z' },
-    status: 'authenticated',
-    update: shell.update,
-  }),
-}));
 
 const ADMIN = ['*'];
 
+/** GET /api/auth/session and the keep-alive (POST): the browser's view of the session. */
+const sessionInfo = () => ({
+  user: shell.user,
+  expires: '2099-01-01T00:00:00Z',
+  idleTimeoutSeconds: 1800,
+});
+
 function routes(profile: Record<string, unknown> = {}) {
   return mockApi({
+    'GET /api/auth/session': sessionInfo,
+    'POST /api/auth/session': sessionInfo,
     'GET /api/notifications/summary': {
       unread: 1,
       inbox: 1,
@@ -232,6 +234,12 @@ describe('session guard', () => {
     act(() => vi.advanceTimersByTime(25 * 60 * 1000));
     expect(await screen.findByRole('dialog')).toBeTruthy();
     fireEvent.click(screen.getAllByRole('button', { name: /stay|continue|keep/i })[0]!);
+    // Staying signed in tells the server the user is active (the idle clock it enforces).
+    await waitFor(() =>
+      expect(api.calls.some((c) => c.method === 'POST' && c.path === '/api/auth/session')).toBe(
+        true,
+      ),
+    );
     act(() => vi.advanceTimersByTime(61_000));
     fireEvent.pointerDown(window);
     act(() => {

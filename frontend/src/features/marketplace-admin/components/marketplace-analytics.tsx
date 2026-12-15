@@ -13,7 +13,7 @@ import {
   Trophy,
   Workflow,
 } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMemo, useState } from 'react';
 import { useLookup } from '@/features/reference-data/hooks/use-reference-data';
 import type { MarketplaceAnalytics } from '@/features/marketplace/types';

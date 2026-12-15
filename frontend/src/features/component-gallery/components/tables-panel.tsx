@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useState } from 'react';
 import { useFormats } from '@/features/settings/hooks/use-settings';
 import { lineAmount, lineTotals } from '@/shared/lib/line-items';

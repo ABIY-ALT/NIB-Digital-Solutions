@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { track } from '../../client';

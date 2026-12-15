@@ -1,5 +1,5 @@
 import { ShieldCheck } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import type { ReactNode } from 'react';
 import { SocialLinks } from '@/features/auth/components/social-links';
 import { appConfig } from '@/infrastructure/config/app.config';

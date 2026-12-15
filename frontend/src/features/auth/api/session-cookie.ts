@@ -1,27 +1,35 @@
-import { decode, encode } from 'next-auth/jwt';
+import { decryptToken, encryptToken } from '@/infrastructure/security/encrypted-token';
 import type { AppCoreSessionData } from '@/features/auth/api/session-data';
 
 /**
- * The session cookie is Auth.js's encrypted JWT (JWE). These helpers read and
- * write it outside Auth.js (in proxy.ts and server components), using the same
- * name, salt and chunking rules so Auth.js keeps working with it.
+ * The session cookie: an encrypted JWT (JWE, see encrypted-token.ts) holding
+ * the backend tokens, readable only by this server. Same name, format and
+ * chunking as the Auth.js cookie it replaces, so existing sessions carry on.
  */
 export const SESSION_COOKIE =
   process.env.NODE_ENV === 'production' ? '__Host-appcore.session' : 'appcore.session';
-const CHUNK_SIZE = 3933; // Auth.js: 4096 minus estimated cookie overhead
+const CHUNK_SIZE = 3933; // 4096 minus estimated cookie overhead (as Auth.js)
 
 export interface CookieLike {
   name: string;
   value: string;
 }
 
+/** The parts of the next/headers cookie store the session needs. */
+export interface CookieJar {
+  getAll(): CookieLike[];
+  set(name: string, value: string, options: ReturnType<typeof sessionCookieOptions>): unknown;
+  delete(name: string): unknown;
+}
+
 /** Joins a possibly chunked session cookie (name, name.0, name.1, ...). */
 export function readSessionCookie(cookies: CookieLike[]): string | undefined {
   const single = cookies.find((c) => c.name === SESSION_COOKIE);
   if (single) return single.value;
+  const prefix = `${SESSION_COOKIE}.`;
   const chunks = cookies
-    .filter((c) => c.name.startsWith(`${SESSION_COOKIE}.`))
-    .sort((a, b) => Number(a.name.split('.').pop()) - Number(b.name.split('.').pop()));
+    .filter((c) => c.name.startsWith(prefix) && /^\d+$/.test(c.name.slice(prefix.length)))
+    .sort((a, b) => Number(a.name.slice(prefix.length)) - Number(b.name.slice(prefix.length)));
   return chunks.length ? chunks.map((c) => c.value).join('') : undefined;
 }
 
@@ -32,7 +40,7 @@ export function sessionCookieNames(cookies: CookieLike[]): string[] {
     .filter((n) => n === SESSION_COOKIE || n.startsWith(`${SESSION_COOKIE}.`));
 }
 
-/** Splits an encoded token into cookies following Auth.js' chunking convention. */
+/** Splits an encoded token into cookies (name, or name.0, name.1, … when too long for one). */
 export function chunkSessionCookie(value: string): CookieLike[] {
   if (value.length <= CHUNK_SIZE) return [{ name: SESSION_COOKIE, value }];
   const chunks: CookieLike[] = [];
@@ -53,27 +61,45 @@ export const sessionCookieOptions = (maxAgeSeconds: number) => ({
   maxAge: maxAgeSeconds,
 });
 
-interface TokenShape {
+/** Sets the session cookie(s) on a route handler's response, removing stale chunks. */
+export function writeSessionCookies(jar: CookieJar, encoded: string, maxAgeSeconds: number): void {
+  const next = chunkSessionCookie(encoded);
+  const names = new Set(next.map((c) => c.name));
+  sessionCookieNames(jar.getAll())
+    .filter((name) => !names.has(name))
+    .forEach((name) => jar.delete(name));
+  next.forEach((c) => jar.set(c.name, c.value, sessionCookieOptions(maxAgeSeconds)));
+}
+
+/** Removes the session cookie(s). */
+export function clearSessionCookies(jar: CookieJar): void {
+  sessionCookieNames(jar.getAll()).forEach((name) => jar.delete(name));
+}
+
+export interface SessionToken {
   appcore?: AppCoreSessionData;
+  /** Expiry of the cookie's token (seconds since the epoch). */
+  exp?: number;
   [key: string]: unknown;
 }
 
+/** The session in the cookie value, or null when there is none or it is invalid or expired. */
 export async function decodeSession(
   raw: string | undefined,
   secret: string,
-): Promise<TokenShape | null> {
+): Promise<SessionToken | null> {
   if (!raw) return null;
   try {
-    return (await decode({ token: raw, secret, salt: SESSION_COOKIE })) as TokenShape | null;
+    return (await decryptToken(raw, secret, SESSION_COOKIE)) as SessionToken;
   } catch {
     return null;
   }
 }
 
 export function encodeSession(
-  token: TokenShape,
+  token: SessionToken,
   secret: string,
   maxAgeSeconds: number,
 ): Promise<string> {
-  return encode({ token, secret, salt: SESSION_COOKIE, maxAge: maxAgeSeconds });
+  return encryptToken(token, secret, SESSION_COOKIE, maxAgeSeconds);
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { HeartHandshake, Smartphone, UserPlus } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMemo } from 'react';
 import { FunnelChart, RadarChart } from '@/shared/ui/charts';
 import { KpiCard } from '@/shared/ui/widgets';

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { getPendingPasswordChange } from '@/features/auth/api/password-change';
 import { PasswordChangeForm } from '@/features/auth/components/password-change-form';
 import { appConfig } from '@/infrastructure/config/app.config';

@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Star } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';

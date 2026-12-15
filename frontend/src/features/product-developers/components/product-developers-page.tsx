@@ -2,7 +2,7 @@
 
 import { UserCog, Pencil, Plus, Trash2, Send, Unlink } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { apiFetch } from '@/infrastructure/api/api-fetch';

@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronDown, Download, FileSpreadsheet, FileText } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { DropdownMenu as MenuPrimitive } from 'radix-ui';
 import { Fragment, useState } from 'react';
 import { downloadFromApi } from '@/infrastructure/api/download';

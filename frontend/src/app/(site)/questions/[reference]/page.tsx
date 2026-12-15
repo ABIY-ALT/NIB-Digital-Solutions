@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { QuestionPage } from '@/features/marketplace/components/site/question-page';
 
 const REFERENCE = /^QST-\d{6}-[A-Z0-9]{5}$/;

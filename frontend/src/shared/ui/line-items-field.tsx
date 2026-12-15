@@ -1,7 +1,7 @@
 'use client';
 
 import { AlertCircle, Plus, Trash2 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import {
   Controller,

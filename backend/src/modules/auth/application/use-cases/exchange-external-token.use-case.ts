@@ -11,7 +11,8 @@ export interface ExchangeExternalTokenInput extends ClientInfo {
 /**
  * Exchanges a token from an external OIDC identity provider (validated against
  * the IdP's JWKS) for an AppCore session. The BFF performs the OIDC redirect
- * flow with Auth.js and calls this endpoint with the resulting ID token.
+ * flow (frontend/src/features/auth/api/oidc.ts) and calls this endpoint with
+ * the resulting ID token.
  */
 @Injectable()
 export class ExchangeExternalTokenUseCase implements UseCase<

@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { usePageBreadcrumbs } from '@/shared/layouts/page-breadcrumbs';
 import { describeError } from '@/shared/errors/error-messages';

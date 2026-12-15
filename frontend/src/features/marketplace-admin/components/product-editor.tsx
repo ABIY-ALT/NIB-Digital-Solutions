@@ -15,7 +15,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';
 import { usePermissions } from '@/features/auth/components/permissions-provider';

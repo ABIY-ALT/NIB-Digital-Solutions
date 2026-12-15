@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import type { ReactNode } from 'react';
 import { KpiCard, relativeChange, type KpiCardProps } from '@/shared/ui/widgets';
 import type { DashboardRange, Metric } from '../../types';

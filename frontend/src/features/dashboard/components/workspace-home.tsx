@@ -17,7 +17,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useState, type ReactNode } from 'react';
 import { useCurrentUser, usePermissions } from '@/features/auth/components/permissions-provider';
 import {

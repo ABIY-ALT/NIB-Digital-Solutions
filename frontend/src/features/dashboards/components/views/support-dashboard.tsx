@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckCheck, Inbox, SmilePlus, Timer } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { cn } from '@/shared/lib/cn';
 import { Badge, type BadgeTone } from '@/shared/ui/badge';
 import { DonutChart, Heatmap, RadialProgress, StackedBar, TrendChart } from '@/shared/ui/charts';

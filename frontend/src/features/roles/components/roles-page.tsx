@@ -1,7 +1,7 @@
 'use client';
 
 import { Copy, Eye, Pencil, Plus, ShieldCheck, Trash2, Upload } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useState } from 'react';
 import { ApprovalNotice } from '@/features/approvals/components/approval-notice';
 import { PendingApprovalBadge } from '@/features/approvals/components/approval-status';

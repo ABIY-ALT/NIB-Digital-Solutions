@@ -1,4 +1,5 @@
 import type { ApiSchemas } from '@/shared/api';
+import type { SessionUser } from '@/shared/types';
 
 /** Auth types shared by the BFF (server) and the sign-in UI (client). */
 
@@ -22,6 +23,14 @@ export type SignInErrorCode =
 export interface SignInOutcome {
   status: 'AUTHENTICATED' | 'MFA_REQUIRED' | 'PASSWORD_CHANGE_REQUIRED';
   redirectTo: string;
+}
+
+/** What the browser may know about its session (GET /api/auth/session): no tokens. */
+export interface SessionInfo {
+  user: SessionUser;
+  /** When the session cookie expires unless renewed (ISO 8601). */
+  expires: string;
+  idleTimeoutSeconds: number;
 }
 
 /** Password rules shown while a new password is typed (from the backend policy). */

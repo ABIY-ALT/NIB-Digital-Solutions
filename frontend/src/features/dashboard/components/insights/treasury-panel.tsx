@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useMemo } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { Badge, type BadgeTone } from '@/shared/ui/badge';

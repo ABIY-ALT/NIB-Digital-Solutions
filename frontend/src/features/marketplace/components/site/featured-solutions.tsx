@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Pause, Play, PlayCircle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useMemo, useState, type CSSProperties } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { FEATURED_STORIES } from '../../showcase';

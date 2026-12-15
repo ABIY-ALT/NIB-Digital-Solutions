@@ -1,7 +1,7 @@
 import { Global, Module } from '@nestjs/common';
 import { DOCUMENT_RENDERER, DOCUMENT_SOURCES } from '#core/application/ports/document.port.js';
 import { InMemoryDocumentSourceRegistry } from '#core/infrastructure/documents/document-source-registry.js';
-import { PdfkitDocumentRenderer } from '#core/infrastructure/documents/pdfkit-document.renderer.js';
+import { PdfDocumentRenderer } from '#core/infrastructure/documents/pdf-document.renderer.js';
 import { DocumentsService } from './application/documents.service.js';
 import { DocumentsController } from './presentation/documents.controller.js';
 
@@ -15,7 +15,7 @@ import { DocumentsController } from './presentation/documents.controller.js';
   controllers: [DocumentsController],
   providers: [
     { provide: DOCUMENT_SOURCES, useClass: InMemoryDocumentSourceRegistry },
-    { provide: DOCUMENT_RENDERER, useClass: PdfkitDocumentRenderer },
+    { provide: DOCUMENT_RENDERER, useClass: PdfDocumentRenderer },
     DocumentsService,
   ],
   exports: [DOCUMENT_SOURCES, DOCUMENT_RENDERER],

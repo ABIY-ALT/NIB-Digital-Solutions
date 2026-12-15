@@ -129,7 +129,7 @@ describe('envSchema', () => {
     ).toEqual([]);
   });
 
-  it('refuses a NUL character in the database URL (pg-protocol startup parameters)', () => {
+  it('refuses a NUL character in the database URL (startup message parameters)', () => {
     for (const url of [
       'postgresql://app@localhost:5432/appcore%00search_path%00evil',
       'postgresql://app@localhost:5432/appcore?application_name=a%00options',

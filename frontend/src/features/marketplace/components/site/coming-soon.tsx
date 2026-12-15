@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, BellRing, CalendarClock, Hammer, Rocket, Sparkles, X } from 'lucide-react';
 import Link from 'next/link';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'use-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { isUpcoming } from '../../taxonomy';

@@ -3,7 +3,7 @@
  * features/<feature>/i18n/<locale>.json under its own top-level namespace, so
  * teams edit their own files without conflicts. Register new features here.
  */
-type Messages = Record<string, unknown>;
+export type Messages = Record<string, unknown>;
 
 const catalogue: Record<string, Array<() => Promise<{ default: Messages }>>> = {
   en: [

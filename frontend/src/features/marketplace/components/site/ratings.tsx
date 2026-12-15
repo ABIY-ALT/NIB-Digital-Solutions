@@ -2,7 +2,7 @@
 
 import { Star } from 'lucide-react';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { cn } from '@/shared/lib/cn';
 import type { MarketplaceProduct } from '../../types';
 

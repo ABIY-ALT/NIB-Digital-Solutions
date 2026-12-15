@@ -1,7 +1,7 @@
 'use client';
 
 import { Check, CirclePlus, Search, X } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useLocale } from 'use-intl';
 import { useState, type ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 import {

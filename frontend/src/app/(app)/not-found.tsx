@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations } from '@/infrastructure/i18n/server';
 import { appConfig } from '@/infrastructure/config/app.config';
 import { Button } from '@/shared/ui/button';
 import { ErrorState } from '@/shared/ui/feedback';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useCallback } from 'react';
 import { isApprovalTicket } from '@/shared/data/approval';
 import { toast } from '@/shared/ui/toaster';

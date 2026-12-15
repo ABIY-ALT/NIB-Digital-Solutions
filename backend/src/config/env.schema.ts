@@ -103,12 +103,14 @@ const envFields = z.object({
   LOG_STREAM: z.enum(['stdout', 'stderr']).default('stdout'),
 
   /**
-   * pg-protocol writes the connection parameters it reads from this URL
-   * (database, user, application_name, options, …) as NUL-terminated strings,
-   * without checking them for NUL (CVE-2026-142201): an embedded NUL would end
-   * one parameter and start another, such as search_path. The URL comes only
-   * from the deployment, never from a request; a NUL in it, raw or
-   * percent-encoded, is still refused before the client ever sees it.
+   * The PostgreSQL startup message carries the connection parameters read
+   * from this URL (database, user, application_name, options, …) as
+   * NUL-terminated strings: an embedded NUL would end one parameter and start
+   * another, such as search_path (the flaw in pg-protocol, CVE-2026-142201,
+   * VA-013; the backend no longer uses pg). The URL comes only from the
+   * deployment, never from a request; a NUL in it, raw or percent-encoded, is
+   * still refused here, and again by the database adapter
+   * (prisma/postgres/connection-string.ts).
    */
   DATABASE_URL: z
     .url({ protocol: /^postgres(ql)?$/ })

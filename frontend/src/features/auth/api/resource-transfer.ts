@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from '@/infrastructure/i18n/server';
 import { z } from 'zod';
 import type { AccessRequirement } from '@/features/auth/permissions';
 import { buildXlsx, type XlsxCell } from '@/infrastructure/export/xlsx';

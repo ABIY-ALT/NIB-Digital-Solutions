@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowRight, Minus, Plus } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useMemo, useState, type ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { keyed } from '@/shared/lib/keys';

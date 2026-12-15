@@ -1,13 +1,12 @@
-import { CredentialsSignin } from 'next-auth';
-
 import type { SignInErrorCode } from '../types';
 
 export type { SignInErrorCode };
 
-export class AppCoreSignInError extends CredentialsSignin {
-  constructor(code: SignInErrorCode) {
-    super();
-    this.code = code;
+/** Why a sign-in did not produce a session (also: the next step, mfa_required / password_change_required). */
+export class AppCoreSignInError extends Error {
+  constructor(readonly code: SignInErrorCode) {
+    super(`Sign-in did not complete: ${code}`);
+    this.name = 'AppCoreSignInError';
   }
 }
 

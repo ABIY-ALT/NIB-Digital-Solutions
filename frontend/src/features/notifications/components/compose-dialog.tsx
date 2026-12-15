@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Megaphone, Send } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { cn } from '@/shared/lib/cn';

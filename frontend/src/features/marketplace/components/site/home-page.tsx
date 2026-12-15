@@ -1,7 +1,7 @@
 'use client';
 
 import { BadgeCheck, Bot, CalendarCheck, MessagesSquare, Sparkles, Zap } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { AssistantChat } from './assistant';
 import { HeroShowcase } from './hero-showcase';
 import {

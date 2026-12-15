@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale } from 'use-intl';
 import { useMemo } from 'react';
 import { useFormats } from '@/features/settings/hooks/use-settings';
 import { formatMoneyWith } from '@/shared/lib/money';

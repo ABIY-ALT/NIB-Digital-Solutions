@@ -2,7 +2,7 @@
 
 import { CheckCheck, ClipboardCheck, Inbox, Send, History, Layers } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useCallback } from 'react';
 import { usePermissions } from '@/features/auth/components/permissions-provider';
 import { describeError } from '@/shared/errors/error-messages';

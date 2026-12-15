@@ -1,7 +1,7 @@
 'use client';
 
 import { Anchor, Copy, Fingerprint, ShieldAlert, ShieldCheck, ShieldQuestion } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'use-intl';
 import { useState, type ReactNode } from 'react';
 import { usePermissions } from '@/features/auth/components/permissions-provider';
 import { describeError } from '@/shared/errors/error-messages';

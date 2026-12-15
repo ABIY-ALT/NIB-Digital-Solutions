@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'use-intl';
 import { useMemo } from 'react';
 import type { DataTableLabels } from './data-table';
 import type { ExportLabels } from './data-table-export';

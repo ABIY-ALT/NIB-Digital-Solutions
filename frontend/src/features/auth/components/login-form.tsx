@@ -4,9 +4,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, CircleHelp, KeyRound, Lock, User } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { signIn as startSso } from 'next-auth/react';
-import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react';
+import { useTranslations } from 'use-intl';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { isApiClientError } from '@/shared/errors/api-client-error';
@@ -17,7 +16,7 @@ import { Input } from '@/shared/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
 import { SecretInput } from '@/shared/ui/secret-input';
 import { LoadingOverlay } from '@/shared/ui/spinner';
-import { useLogin } from '../hooks/use-auth';
+import { useLogin, useStartSingleSignOn } from '../hooks/use-auth';
 import type { SignInErrorCode } from '../types';
 
 type Reason = 'idle' | 'expired' | 'signed_out' | 'password_reset';
@@ -89,7 +88,7 @@ export function LoginForm({
   const [retryAt, setRetryAt] = useState<number | null>(null);
   const waitSeconds = useCountdown(retryAt);
   const passwordRef = useRef<HTMLInputElement | null>(null);
-  const [ssoPending, startSsoTransition] = useTransition();
+  const sso = useStartSingleSignOn();
   const [signingIn, setSigningIn] = useState(false);
 
   useEffect(() => {
@@ -274,17 +273,27 @@ export function LoginForm({
             {t('or')}
             <span className="h-px flex-1 bg-border" />
           </div>
-          {/* Auth.js OIDC flow via its Next.js API route (/api/auth/signin/oidc). */}
+          {/* OIDC sign-on: /api/auth/signin/oidc answers with the provider's address. */}
           <Button
             variant="outline"
             size="lg"
             className="w-full"
-            loading={ssoPending}
-            onClick={() =>
-              startSsoTransition(() =>
-                startSso('oidc', { redirectTo: callbackUrl ?? '/dashboard' }),
-              )
-            }
+            // Still loading once it succeeded: the browser is leaving for the provider.
+            loading={sso.isPending || sso.isSuccess}
+            onClick={() => {
+              setError(null);
+              sso.mutate(
+                { callbackUrl: callbackUrl ?? '/dashboard' },
+                {
+                  onError: (err) =>
+                    setError(
+                      isApiClientError(err) && SIGN_IN_CODES.has(err.code)
+                        ? (err.code as SignInErrorCode)
+                        : 'unavailable',
+                    ),
+                },
+              );
+            }}
           >
             <KeyRound />
             {t('ssoButton', { provider: ssoName })}
