@@ -11,6 +11,7 @@
     "dev": "next dev --webpack --port 3000",
     "build": "next build",
     "start": "next start --port 3000",
+    "start:prod": "node scripts/prepare-standalone.mjs && node --env-file-if-exists=.env.production .next/standalone/server.js",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
